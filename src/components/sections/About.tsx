@@ -1,80 +1,41 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
+import {
+  animateSectionDivider,
+  animateHeadingCurtain,
+  animatePlaneSettle,
+} from "@/lib/scroll-choreography";
 import { siteConfig, techSkills } from "@/config/site-data";
 import { TechIcon } from "@/components/icons/TechIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      registerGsapPlugins();
-      const section = sectionRef.current;
-      if (!section) return;
+  useEffect(() => {
+    registerGsapPlugins();
+    const section = sectionRef.current;
+    if (!section) return;
 
-      // Section Heading Reveal
-      gsap.fromTo(
-        ".section-heading-reveal",
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
+    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        animateSectionDivider(section);
+        animateHeadingCurtain(section);
+        animatePlaneSettle(
+          Array.from(section.querySelectorAll(".plane-card"))
+        );
+      });
+    }, section);
 
-      // Staggered Bento Cards Entrance
-      gsap.fromTo(
-        ".about-bento-item",
-        { opacity: 0, y: 50, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.11,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-
-      // Tech Stack Icons Crisp Wave Stagger
-      gsap.fromTo(
-        ".tech-icon-item",
-        { opacity: 0, y: 22 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.03,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".tech-grid",
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <section
@@ -83,84 +44,82 @@ export function About() {
       className="relative z-10 py-14 sm:py-16 lg:py-20"
       aria-labelledby="about-heading"
     >
+      <SectionDivider />
       <div className="section-padding section-container">
         <SectionHeading
-          label="About"
+          label="ABOUT"
           title={siteConfig.about.headline}
-          titleClassName="text-3xl md:text-4xl max-w-2xl leading-tight"
+          titleClassName="text-2xl sm:text-3xl lg:text-4xl max-w-2xl leading-tight"
           description="Software engineering grounded in empathy, systems thinking, and solving real user friction."
         />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
+        <div className="plane-perspective grid grid-cols-1 gap-5 md:grid-cols-12">
           {/* Story Card: The Perspective */}
-          <article className="about-bento-item bento-card relative col-span-1 overflow-hidden rounded-3xl p-8 md:col-span-7 md:p-10">
-            <div className="pointer-events-none absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#0E5A42]/20 to-transparent dark:via-white/15" />
+          <article className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-7">
             <h3
               id="about-heading"
-              className="mb-6 text-xl font-medium text-[#0C1814] dark:text-zinc-200"
+              className="mb-5 text-lg font-semibold text-[#091510] dark:text-[#ECF5F0]"
             >
               The perspective
             </h3>
-            <div className="space-y-4 text-base leading-relaxed text-[#4A5D56] dark:text-muted">
+            <div className="space-y-4 text-sm leading-relaxed text-[#4A5D54] sm:text-base dark:text-[#8CA398]">
               {siteConfig.about.story.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
           </article>
 
-          {/* Upper-Right Card: Metadata, Beyond the Screen & Availability */}
-          <div className="about-bento-item bento-card relative col-span-1 flex flex-col justify-between overflow-hidden rounded-3xl p-8 md:col-span-5 md:p-10">
-            <div className="pointer-events-none absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#10B981]/25 to-transparent dark:via-emerald-400/25" />
-
-            {/* Top 2-Column Metadata Row */}
-            <div className="grid grid-cols-2 gap-4 border-b border-[#E3ECE8] pb-5 dark:border-white/[0.08]">
+          {/* Right Card: Metadata, Beyond the Screen & Availability */}
+          <div className="plane-card bento-card col-span-1 flex flex-col justify-between rounded-2xl p-6 sm:p-8 md:col-span-5">
+            <div className="grid grid-cols-2 gap-4 border-b border-[#DCE7E1] pb-5 dark:border-[#1E3229]">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#7D938B] dark:text-muted-subtle">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
                   Based in
                 </p>
-                <p className="mt-1.5 font-sans text-base font-semibold text-[#0C1814] dark:text-zinc-100">
+                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base dark:text-[#ECF5F0]">
                   {siteConfig.location}
                 </p>
               </div>
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#7D938B] dark:text-muted-subtle">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
                   Languages
                 </p>
-                <p className="mt-1.5 font-sans text-base font-semibold text-[#0C1814] dark:text-zinc-100">
+                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base dark:text-[#ECF5F0]">
                   {siteConfig.about.languages}
                 </p>
               </div>
             </div>
 
-            {/* Middle Section: Beyond the Screen */}
-            <div className="py-5 space-y-3.5">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#7D938B] dark:text-muted-subtle">
+            <div className="space-y-3 py-5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
                 Beyond the screen
               </p>
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {siteConfig.about.beyondScreen.map((item) => (
-                  <div key={item.title} className="flex flex-col">
-                    <span className="font-sans text-[14px] font-semibold text-[#0C1814] dark:text-zinc-100">
+                  <div key={item.title}>
+                    <span className="text-sm font-semibold text-[#091510] dark:text-[#ECF5F0]">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 font-sans text-xs text-[#4A5D56] dark:text-zinc-400">
+                    <p className="text-xs text-[#4A5D54] dark:text-[#8CA398]">
                       {item.description}
-                    </span>
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Bottom Availability Strip */}
-            <div className="mt-auto border-t border-[#E3ECE8] pt-4 dark:border-white/[0.08]">
-              <div className="rounded-xl border border-[#0D4A38]/20 bg-[#EDF5F1] px-4 py-3 dark:border-[#165E48]/50 dark:bg-[#091F18]/80">
+            <div className="border-t border-[#DCE7E1] pt-4 dark:border-[#1E3229]">
+              <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-3 dark:border-[#294338] dark:bg-[#16241E] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)]">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#0E5A42] animate-pulse dark:bg-emerald-400 will-change-[transform,opacity]" />
-                  <span className="font-sans text-[13.5px] font-semibold text-[#073326] dark:text-emerald-300">
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#10B981]"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-semibold text-[#065F46] dark:text-[#6EE7B7]">
                     {siteConfig.about.availability.status}
                   </span>
                 </div>
-                <p className="mt-0.5 font-sans text-[13px] text-[#3E544C] dark:text-zinc-300">
+                <p className="mt-1 text-xs text-[#065F46]/90 dark:text-[#8CA398]">
                   {siteConfig.about.availability.detail}
                 </p>
               </div>
@@ -168,42 +127,33 @@ export function About() {
           </div>
 
           {/* Tech Stack Block */}
-          <div className="about-bento-item bento-card relative col-span-1 overflow-hidden rounded-3xl p-8 md:col-span-12 md:p-10">
-            <div className="pointer-events-none absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#0E5A42]/20 to-transparent dark:via-emerald-400/25" />
-            <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
+            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h3 className="text-xl font-semibold tracking-tight text-[#0C1814] dark:text-zinc-100">
+                <h3 className="text-lg font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]">
                   Tech Stack
                 </h3>
-                <p className="mt-1 text-sm text-[#4A5D56] dark:text-zinc-400">
+                <p className="mt-1 text-sm text-[#4A5D54] dark:text-[#8CA398]">
                   Tools I work with day to day.
                 </p>
               </div>
             </div>
             <div className="tech-grid grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {techSkills.map((skill) => (
-                <div key={skill.id} className="tech-icon-item">
+                <div key={skill.id}>
                   <TechIcon skill={skill} />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* What I Build Block (Full-Width 2x2 Grid, Zero Corporate Fluff) */}
-          <div className="about-bento-item bento-card relative col-span-1 overflow-hidden rounded-3xl p-8 md:col-span-12 md:p-10">
-            <div className="pointer-events-none absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#10B981]/25 to-transparent dark:via-emerald-400/25" />
-            <div
-              className="pointer-events-none absolute -right-20 -top-20 hidden h-60 w-60 rounded-full opacity-20 dark:block"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(16,185,129,0.22) 0%, transparent 70%)",
-              }}
-            />
-            <h3 className="relative text-xl font-semibold tracking-tight text-[#0C1814] dark:text-zinc-100">
+          {/* What I Build Block */}
+          <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
+            <h3 className="text-lg font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]">
               What I build
             </h3>
 
-            <div className="relative mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
                 {
                   title: "Full-stack web apps with Next.js, NestJS & PostgreSQL",
@@ -224,14 +174,17 @@ export function About() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="flex items-start gap-3.5 rounded-2xl border border-[#DCE6E1] bg-[#F7FAF8]/80 p-5 transition-all duration-300 hover:border-[#0E523D]/40 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-emerald-500/25"
+                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#059669]/50 sm:p-5 dark:border-[#294338] dark:bg-[#16241E] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)] dark:hover:border-[#34D399]/45 dark:hover:bg-[#1B2D25]"
                 >
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0E5A42] dark:bg-emerald-400" />
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <h4 className="font-sans text-sm font-semibold text-[#0C1814] dark:text-zinc-100">
+                    <h4 className="text-sm font-semibold text-[#091510] dark:text-[#ECF5F0]">
                       {item.title}
                     </h4>
-                    <p className="mt-1 font-sans text-xs leading-relaxed text-[#4A5D56] dark:text-zinc-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
                       {item.desc}
                     </p>
                   </div>

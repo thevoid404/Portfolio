@@ -17,10 +17,10 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
         href={siteConfig.social.github}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE5E0] bg-[#F1F6F3] px-5 py-2.5 text-sm font-medium text-[#1A2E27] transition-all duration-300 hover:border-[#0D4A38]/40 hover:bg-[#EBF7F1] hover:text-[#063729] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-[#125E47] dark:hover:bg-[#072B20]/40 dark:hover:text-[#34A885]"
+        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#0B221B]/80 transition-colors group-hover:text-[#074231] dark:text-zinc-300 dark:group-hover:text-emerald-300"
+          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -39,10 +39,10 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
         href={siteConfig.social.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE5E0] bg-[#F1F6F3] px-5 py-2.5 text-sm font-medium text-[#1A2E27] transition-all duration-300 hover:border-[#0D4A38]/40 hover:bg-[#EBF7F1] hover:text-[#063729] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-[#125E47] dark:hover:bg-[#072B20]/40 dark:hover:text-[#34A885]"
+        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#0B221B]/80 transition-colors group-hover:text-[#074231] dark:text-zinc-300 dark:group-hover:text-emerald-300"
+          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -54,11 +54,11 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
 
       {/* Email */}
       <a
-        href={`mailto:${siteConfig.email}`}
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE5E0] bg-[#F1F6F3] px-5 py-2.5 text-sm font-medium text-[#1A2E27] transition-all duration-300 hover:border-[#0D4A38]/40 hover:bg-[#EBF7F1] hover:text-[#063729] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-[#125E47] dark:hover:bg-[#072B20]/40 dark:hover:text-[#34A885]"
+        href={`mailto:${siteConfig.emails.primary}`}
+        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#0B221B]/80 transition-colors group-hover:text-[#074231] dark:text-zinc-300 dark:group-hover:text-emerald-300"
+          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

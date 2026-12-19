@@ -84,12 +84,25 @@ export type AcademicHighlight = {
 };
 
 /* =============================================================================
+ * CENTRALIZED EMAIL CONFIGURATION (Swap from one place anytime)
+ * ============================================================================= */
+const PRIMARY_EMAIL = "anas@ahmedanas.me";
+const WORK_EMAIL = "work@ahmedanas.me";
+const HELLO_EMAIL = "hello@ahmedanas.me";
+
+/* =============================================================================
  * MAIN SITE CONFIGURATION
  * ============================================================================= */
 export const siteConfig = {
   name: "Ashraf Uddin Anas",
   title: "Full Stack & Applied AI Engineer",
-  email: "anasahmed4484@gmail.com",
+  email: PRIMARY_EMAIL,
+  workEmail: WORK_EMAIL,
+  emails: {
+    primary: PRIMARY_EMAIL,
+    work: WORK_EMAIL,
+    hello: HELLO_EMAIL,
+  },
   location: "Dhaka, Bangladesh",
   intro:
     "Building full-stack web applications and AI systems—from clean interfaces down to reliable backends.",
@@ -286,12 +299,9 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "Profile", href: "#profile" },
-    { label: "Work", href: "#projects" },
+    { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
     { label: "About", href: "#about" },
-    { label: "Education", href: "#academics" },
-    { label: "Interests", href: "#interests" },
     { label: "Contact", href: "#contact" },
   ],
 } as const;

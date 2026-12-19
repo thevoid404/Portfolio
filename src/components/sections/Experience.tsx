@@ -1,9 +1,15 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
+import {
+  animateSectionDivider,
+  animateHeadingCurtain,
+  animatePlaneSettle,
+  bindCenterSpotlight,
+} from "@/lib/scroll-choreography";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { cn } from "@/lib/utils";
 
 type ExperienceItem = {
@@ -19,7 +25,7 @@ type ExperienceItem = {
   linkLabel?: string;
   kaggleUrl?: string;
   certificateUrl?: string;
-  isAmber?: boolean;
+  isCompetition?: boolean;
 };
 
 const experienceItems: ExperienceItem[] = [
@@ -39,7 +45,6 @@ const experienceItems: ExperienceItem[] = [
     ],
     liveUrl: "https://aria-autonomous-agent-puce.vercel.app/",
     linkLabel: "Live Platform ↗",
-    isAmber: false,
   },
   {
     id: "nexus-studio",
@@ -57,14 +62,13 @@ const experienceItems: ExperienceItem[] = [
     ],
     liveUrl: "https://digital-agency-gamma-lac.vercel.app/",
     linkLabel: "Live Studio ↗",
-    isAmber: false,
   },
   {
     id: "react-datathon",
     name: "REACT 2026 Datathon",
     role: "4th Place Finalist",
     company: "IEEE SEU Student Branch · Temporal Fraud Detection",
-    badge: "Competition · Sep 2026",
+    badge: "Competition · Research",
     period: "Sep 2026",
     description:
       "Placed 4th nationally in a temporal fraud detection datathon—predicting fraud probability from raw chronological payment streams with zero pre-built historical features.",
@@ -77,7 +81,7 @@ const experienceItems: ExperienceItem[] = [
       "https://www.kaggle.com/competitions/react-2026-datathon/leaderboard",
     certificateUrl:
       "https://www.linkedin.com/feed/update/urn:li:activity:7504212660033589248/",
-    isAmber: true,
+    isCompetition: true,
   },
 ];
 
@@ -85,210 +89,199 @@ export function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      registerGsapPlugins();
-      const section = sectionRef.current;
-      const timeline = timelineRef.current;
-      if (!section) return;
+  useEffect(() => {
+    registerGsapPlugins();
+    const section = sectionRef.current;
+    const timeline = timelineRef.current;
+    if (!section) return;
 
-      // Section Heading Reveal
-      gsap.fromTo(
-        ".section-heading-reveal",
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
+    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        animateSectionDivider(section);
+        animateHeadingCurtain(section);
 
-      // Scrubbed Vertical Deep-Emerald Timeline Progress Beam
-      if (timeline) {
-        gsap.fromTo(
-          ".experience-timeline-beam",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: timeline,
-              start: "top 75%",
-              end: "bottom 75%",
-              scrub: true,
-            },
+        // Scrubbed vertical emerald progress rail (fills scrolling down, empties scrolling up)
+        if (timeline) {
+          const beam = timeline.querySelector<HTMLElement>(
+            ".experience-progress-beam"
+          );
+          if (beam) {
+            gsap.fromTo(
+              beam,
+              { scaleY: 0 },
+              {
+                scaleY: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: timeline,
+                  start: "top 75%",
+                  end: "bottom 75%",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
           }
-        );
-      }
-
-      // Staggered Cards Entrance (React-19 safe, no stuck opacity)
-      gsap.fromTo(
-        ".experience-timeline-card",
-        { opacity: 0, y: 50, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.11,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: timeline || section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
         }
-      );
-    },
-    { scope: sectionRef }
-  );
+
+        const cards = Array.from(
+          section.querySelectorAll(".experience-card")
+        );
+        animatePlaneSettle(cards);
+        bindCenterSpotlight(cards);
+      });
+    }, section);
+
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <section
       id="experience"
       ref={sectionRef}
-      className="section-accent-glow section-accent-ventures relative z-10 overflow-hidden py-14 sm:py-16 lg:py-20"
+      className="relative z-10 py-14 sm:py-16 lg:py-20"
       aria-labelledby="experience-heading"
     >
+      <SectionDivider />
       <div className="section-padding section-container">
-        {/* Section Heading */}
         <SectionHeading
-          label="Experience"
+          label="EXPERIENCE"
           title="Experience & Building"
           description="Ventures I’m actively building and competitive engineering work."
-          accent
         />
 
-        {/* Natural-Scrolling Vertical Timeline Showcase */}
-        <div
-          ref={timelineRef}
-          className="relative mt-10 sm:mt-12 pl-6 sm:pl-10 md:pl-12"
-        >
-          {/* Left Vertical Line Track */}
-          <div className="pointer-events-none absolute left-2 sm:left-3.5 top-3 bottom-6 w-0.5 bg-[#DCE6E1] dark:bg-white/[0.08]">
-            <div className="experience-timeline-beam h-full w-full origin-top bg-gradient-to-b from-[#0D4A38] via-[#115E47] to-[#187A5C] dark:from-[#0D4A38] dark:via-[#187A5C] dark:to-[#34A885]" />
+        {/* Clean 2-Column Timeline Rhythm with Scrubbed Vertical Progress Rail */}
+        <div ref={timelineRef} className="relative pl-5 sm:pl-6 md:pl-0">
+          {/* Vertical Progress Rail */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-[#DCE7E1] md:left-[23%] dark:bg-[#1E3229]"
+          >
+            <div className="experience-progress-beam h-full w-full origin-top bg-[#065F46] dark:bg-[#34D399]" />
           </div>
 
-          {/* Stacked Timeline Cards */}
-          <div className="space-y-8 sm:space-y-10">
+          <div
+            id="experience-heading"
+            className="divide-y divide-[#DCE7E1] border-t border-b border-[#DCE7E1] dark:divide-[#1E3229] dark:border-[#1E3229]"
+          >
             {experienceItems.map((item) => (
-              <div key={item.id} className="relative">
-                {/* Timeline Node Dot */}
-                <div
-                  className="pointer-events-none absolute -left-[21px] sm:-left-[27px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#0D4A38] shadow-md transition-colors group-hover:bg-[#187A5C] dark:border-[#050505] dark:bg-[#34A885]"
-                  aria-hidden="true"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-white dark:bg-[#050505]" />
+              <div
+                key={item.id}
+                className="plane-perspective grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
+              >
+                {/* Left Column: Monospace Year / Period & Badge */}
+                <div className="flex flex-wrap items-center gap-2.5 md:col-span-3 md:flex-col md:items-start md:gap-2.5 md:pt-1 md:pr-6">
+                  <span className="font-mono text-xs font-medium tracking-wide text-[#091510] sm:text-sm dark:text-[#ECF5F0]">
+                    {item.period}
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-medium",
+                      item.isCompetition
+                        ? "border-amber-500/40 bg-amber-50 text-amber-800 dark:border-amber-400/35 dark:bg-amber-500/10 dark:text-amber-300"
+                        : "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] dark:border-[#165944] dark:bg-[#07261E] dark:text-[#6EE7B7]"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full",
+                        item.isCompetition
+                          ? "bg-amber-500 dark:bg-amber-400"
+                          : "bg-[#10B981]"
+                      )}
+                      aria-hidden="true"
+                    />
+                    {item.badge}
+                  </span>
                 </div>
 
-                {/* Timeline Card */}
-                <article className="experience-timeline-card group relative overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white/95 p-6 sm:p-8 transition-transform duration-300 ease-out hover:-translate-y-1 hover:border-[#0E523D] dark:border-white/[0.10] dark:bg-[#101614]/95 dark:shadow-[inset_0_1px_0_0_rgba(52,211,153,0.12),0_12px_32px_-12px_rgba(0,0,0,0.75)] dark:hover:border-[#255C49]">
-                  {/* Top Hairline Highlight */}
-                  <div className="pointer-events-none absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#0E5A42]/20 to-transparent dark:via-emerald-400/25" />
+                {/* Right Column: Spotlight-Aware Role Card */}
+                <article className="experience-card plane-card group relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-300 hover:border-[#059669]/50 data-[spotlight=active]:border-[#065F46] sm:p-7 md:col-span-9 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] dark:hover:border-[#34D399]/45 dark:data-[spotlight=active]:border-[#34D399]">
+                  {/* Left Bidirectional Spotlight Accent Bar */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-4 bottom-4 left-0 w-[2px] origin-center scale-y-0 bg-[#065F46] opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100 dark:bg-[#34D399]"
+                  />
 
-                  {/* Header: Title, Short Role, Badge, Period */}
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2EAE6] pb-4 dark:border-white/[0.06]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DCE7E1] pb-4 dark:border-[#1E3229]">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="text-xl font-bold tracking-tight text-[#0C1814] sm:text-2xl dark:text-zinc-50">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <h3 className="text-xl font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]">
                           {item.name}
                         </h3>
-                        <span className="font-mono text-xs text-[#7D938B] dark:text-zinc-500">
-                          ·
-                        </span>
-                        <span className="font-sans text-sm font-medium text-[#0A4D38] dark:text-[#34A885]">
+                        <span className="text-[#4A5D54] dark:text-[#8CA398]">·</span>
+                        <span className="text-sm font-medium text-[#065F46] dark:text-[#34D399]">
                           {item.role}
                         </span>
                       </div>
-                      <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#7D938B] dark:text-muted-subtle">
+                      <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
                         {item.company}
                       </p>
                     </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px]",
-                          item.isAmber
-                            ? "border border-amber-400/30 bg-amber-400/10 text-amber-700 dark:text-amber-300"
-                            : "border border-[#115E47]/30 bg-[#07291F]/10 text-[#063729] dark:border-[#146B51]/40 dark:bg-[#06241B]/60 dark:text-[#34A885]"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "h-1.5 w-1.5 rounded-full will-change-[transform,opacity]",
-                            item.isAmber
-                              ? "bg-amber-500"
-                              : "bg-[#115E47] dark:bg-[#146B51] animate-pulse"
-                          )}
-                        />
-                        {item.badge}
-                      </span>
-                      <span className="font-mono text-xs text-[#7D938B] dark:text-muted-subtle">
-                        {item.period}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="mt-4 text-sm leading-relaxed text-[#4A5D56] sm:text-base dark:text-zinc-300">
+                  <p className="mt-4 text-sm leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
                     {item.description}
                   </p>
 
-                  {/* Bullets */}
                   <ul className="mt-4 space-y-2">
                     {item.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4A5D56] sm:text-sm dark:text-zinc-300"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#091510]/90 dark:text-[#ECF5F0]/85"
                       >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#115E47] dark:bg-[#146B51]" />
+                        <span
+                          className={cn(
+                            "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
+                            item.isCompetition
+                              ? "bg-amber-500 dark:bg-amber-400"
+                              : "bg-[#10B981]"
+                          )}
+                          aria-hidden="true"
+                        />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Links row */}
-                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E2EAE6] pt-4 dark:border-white/[0.06]">
-                    {item.liveUrl && (
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#115C45]/70 bg-gradient-to-r from-[#041812] via-[#072B20] to-[#051F17] px-4 py-1.5 font-sans text-xs font-medium text-[#ECFDF5] shadow-[0_4px_16px_-4px_rgba(4,28,21,0.55)] transition-all duration-300 hover:border-[#187A5C] hover:shadow-[0_6px_20px_-3px_rgba(14,77,58,0.45)]"
-                      >
-                        {item.linkLabel || "Visit Live ↗"}
-                      </a>
-                    )}
-                    {item.kaggleUrl && (
-                      <a
-                        href={item.kaggleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#115C45]/70 bg-gradient-to-r from-[#041812] via-[#072B20] to-[#051F17] px-4 py-1.5 font-sans text-xs font-medium text-[#ECFDF5] shadow-[0_4px_16px_-4px_rgba(4,28,21,0.55)] transition-all duration-300 hover:border-[#187A5C] hover:shadow-[0_6px_20px_-3px_rgba(14,77,58,0.45)]"
-                      >
-                        Competition Leaderboard ↗
-                      </a>
-                    )}
-                    {item.certificateUrl && (
-                      <a
-                        href={item.certificateUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#DCE5E0] bg-[#F1F6F3] px-4 py-1.5 font-sans text-xs font-medium text-[#1A2E27] transition-colors hover:border-[#0D4A38]/40 hover:bg-[#EBF7F1] hover:text-[#063729] dark:border-white/10 dark:bg-white/[0.04] dark:text-muted dark:hover:border-[#125E47] dark:hover:text-[#34A885]"
-                      >
-                        Award Verification ↗
-                      </a>
-                    )}
-                  </div>
+                  {(item.liveUrl || item.kaggleUrl || item.certificateUrl) && (
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[#DCE7E1] pt-4 dark:border-[#1E3229]">
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#052E24] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
+                        >
+                          {item.linkLabel || "Visit Live ↗"}
+                        </a>
+                      )}
+                      {item.kaggleUrl && (
+                        <a
+                          href={item.kaggleUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#052E24] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
+                        >
+                          Competition Leaderboard ↗
+                        </a>
+                      )}
+                      {item.certificateUrl && (
+                        <a
+                          href={item.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7E1] bg-white px-4 py-1.5 text-xs font-medium text-[#091510] transition-colors hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]"
+                        >
+                          Award Verification ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </article>
               </div>
             ))}

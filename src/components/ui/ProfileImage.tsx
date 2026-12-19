@@ -18,34 +18,27 @@ type ProfileImageProps = {
 
 export function ProfileImage({ className, priority = false }: ProfileImageProps) {
   const [hasError, setHasError] = useState(false);
-  const showPlaceholder = hasError;
 
   return (
     <div
-      className={`profile-image-ring profile-photo-frame relative overflow-hidden rounded-3xl ${className ?? ""}`}
+      className={`profile-photo-frame relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-1.5 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] ${className ?? ""}`}
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-zinc-900">
-        {!showPlaceholder ? (
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F1F6F3] dark:bg-[#050807]">
+        {!hasError ? (
           <Image
             src={siteConfig.profile.image}
             alt={siteConfig.profile.alt}
             fill
             priority={priority}
-            className="profile-parallax-img object-cover object-center scale-110 transition-transform duration-700 will-change-transform"
+            className="profile-parallax-img scale-110 object-cover object-center transition-transform duration-500 will-change-transform"
             sizes="(max-width: 768px) 100vw, 420px"
             onError={() => setHasError(true)}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-teal-950/50">
-            <span className="text-5xl font-semibold tracking-tight text-zinc-300 sm:text-6xl">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-[#F1F6F3] dark:bg-[#0C1310]">
+            <span className="text-5xl font-semibold tracking-tight text-[#065F46] sm:text-6xl dark:text-[#34D399]">
               {initials}
             </span>
-            <p className="mt-4 px-6 text-center text-xs text-zinc-500">
-              Add your photo at{" "}
-              <code className="rounded bg-white/5 px-1.5 py-0.5 text-zinc-400">
-               public/profile.jpg
-              </code>
-            </p>
           </div>
         )}
       </div>

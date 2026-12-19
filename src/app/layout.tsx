@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ahmedanas.me"),
   title: "Ashraf Uddin Anas — Full Stack & Applied AI Engineer",
   description:
     "Portfolio of Ashraf Uddin Anas. Full Stack & Applied AI Engineer building scalable web systems and agentic AI workflows with Next.js, NestJS, and LangGraph.",
@@ -67,7 +68,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-emerald-500/20 selection:text-foreground">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-[#10B981]/20 selection:text-foreground">
         <ThemeProvider>
           <SmoothScrollProvider>
             <Preloader />

@@ -27,6 +27,7 @@ export function MagneticButton({
   const innerRef = useRef<HTMLSpanElement>(null);
 
   const handleMouseMove = (e: MouseEvent) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = buttonRef.current;
     const inner = innerRef.current;
     if (!el || !inner) return;
@@ -36,16 +37,16 @@ export function MagneticButton({
     const y = e.clientY - rect.top - rect.height / 2;
 
     gsap.to(el, {
-      x: x * 0.35,
-      y: y * 0.35,
-      duration: 0.4,
+      x: x * 0.22,
+      y: y * 0.22,
+      duration: 0.3,
       ease: "power2.out",
     });
 
     gsap.to(inner, {
-      x: x * 0.15,
-      y: y * 0.15,
-      duration: 0.4,
+      x: x * 0.1,
+      y: y * 0.1,
+      duration: 0.3,
       ease: "power2.out",
     });
   };
@@ -58,22 +59,22 @@ export function MagneticButton({
     gsap.to([el, inner], {
       x: 0,
       y: 0,
-      duration: 0.7,
-      ease: "elastic.out(1, 0.5)",
+      duration: 0.5,
+      ease: "power2.out",
     });
   };
 
   const variants = {
     primary:
-      "border border-[#115C45]/70 bg-gradient-to-r from-[#041812] via-[#072B20] to-[#051F17] text-[#ECFDF5] shadow-[0_8px_24px_-6px_rgba(4,28,21,0.55)] transition-all duration-300 hover:border-[#187A5C] hover:shadow-[0_10px_28px_-4px_rgba(14,77,58,0.45)]",
+      "bg-[#052E24] text-white hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]",
     secondary:
-      "border border-[#DCE5E0] bg-[#F1F6F3] text-[#1A2E27] hover:border-[#0D4A38]/40 hover:bg-[#EBF7F1] hover:text-[#063729] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-100 dark:hover:border-[#125E47] dark:hover:bg-[#072B20]/40 dark:hover:text-[#34A885]",
+      "border border-[#DCE7E1] bg-white text-[#091510] hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]",
     ghost:
-      "text-[#4A5D56] hover:text-[#063729] dark:text-zinc-400 dark:hover:text-[#34A885]",
+      "text-[#4A5D54] hover:text-[#065F46] dark:text-[#8CA398] dark:hover:text-[#34D399]",
   };
 
   const sharedClass = cn(
-    "relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-4 text-sm font-medium tracking-wide transition-colors duration-300",
+    "relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200",
     variants[variant],
     className
   );

@@ -14,7 +14,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 24);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -52,10 +52,15 @@ export function Header() {
 
   useEffect(() => {
     if (!headerRef.current) return;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
     gsap.fromTo(
       headerRef.current,
-      { y: -24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, delay: 0.15, ease: "power2.out" }
+      { y: -16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", clearProps: "transform,opacity" }
     );
   }, []);
 
@@ -70,36 +75,36 @@ export function Header() {
     <header
       ref={headerRef}
       className={cn(
-        "fixed top-0 inset-x-0 z-50 flex justify-center px-4 pointer-events-none transition-all duration-300 ease-out",
-        scrolled ? "pt-2.5" : "pt-5"
+        "pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 transition-all duration-200 ease-out",
+        scrolled ? "pt-2.5" : "pt-4"
       )}
     >
-      {/* Floating Translucent Glass Capsule */}
+      {/* Defined Floating Capsule → Semi-Transparent Frosted Glass on Scroll */}
       <div
         className={cn(
-          "pointer-events-auto flex items-center justify-between rounded-full backdrop-blur-md transition-all duration-300 ease-out",
+          "pointer-events-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out",
           scrolled
-            ? "w-full max-w-[980px] px-5 py-2 bg-white/88 border border-[#0A3D2E]/[0.18] shadow-[0_12px_36px_-8px_rgba(6,45,34,0.14)] dark:bg-[#0B100E]/88 dark:border-[#244D3F]/85 dark:shadow-[0_14px_40px_-8px_rgba(0,0,0,0.8)]"
-            : "w-full max-w-[1300px] px-7 py-3.5 bg-white/88 border border-[#0A3D2E]/[0.12] shadow-[0_8px_30px_-10px_rgba(6,45,34,0.08)] dark:bg-[#0B100E]/88 dark:border-[#1E3B31]/70 dark:shadow-[0_10px_32px_-10px_rgba(0,0,0,0.65)]"
+            ? "w-full max-w-[820px] border-[#B8CEC4]/90 bg-white/68 px-4 py-2 shadow-[0_10px_32px_-10px_rgba(5,46,36,0.16),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md dark:border-[#284438] dark:bg-[#08100C]/68 dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.12),0_12px_36px_-10px_rgba(0,0,0,0.88)]"
+            : "w-full max-w-[1280px] border-[#C2D4CC] bg-white/95 px-5 py-2.5 shadow-[0_6px_24px_-10px_rgba(5,46,36,0.12),0_1px_2px_rgba(5,46,36,0.06)] sm:px-6 dark:border-[#284438] dark:bg-[#0B120F]/95 dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.12),0_10px_30px_-10px_rgba(0,0,0,0.85)]"
         )}
       >
         {/* Brand / Logo */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#0C1814] dark:text-zinc-100"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]"
           aria-label="Ashraf Uddin Anas - Back to top"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#0A3D2E]/20 bg-[#07291F]/[0.06] font-mono text-xs font-bold text-[#063729] transition-all duration-200 group-hover:border-[#115E47] group-hover:bg-[#07291F]/10 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE7E1] bg-[#ECFDF5] font-mono text-xs font-bold text-[#065F46] transition-colors duration-200 group-hover:border-[#059669]/50 dark:border-[#165944] dark:bg-[#07261E] dark:text-[#34D399]">
             A
           </span>
-          <span className="font-sans text-sm font-medium tracking-tight text-[#1A2E27] dark:text-zinc-200">
+          <span className="font-sans text-sm font-medium tracking-tight text-[#091510] dark:text-[#ECF5F0]">
             Anas
           </span>
         </a>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Nav Links (4 Clean Links) */}
         <nav
-          className="hidden items-center gap-1 lg:gap-1.5 md:flex"
+          className="hidden items-center gap-1 md:flex"
           aria-label="Main navigation"
         >
           {siteConfig.nav.map((item) => {
@@ -110,10 +115,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3 py-1.5 font-sans text-xs transition-all duration-200",
+                  "rounded-full px-3.5 py-1.5 font-sans text-xs transition-colors duration-200",
                   isActive
-                    ? "bg-[#07291F]/[0.08] font-semibold text-[#063729] dark:bg-emerald-400/[0.14] dark:text-emerald-300"
-                    : "font-medium text-[#4A5D56] hover:bg-[#07291F]/[0.05] hover:text-[#0C1814] dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                    ? "bg-[#ECFDF5] font-semibold text-[#065F46] dark:bg-[#07261E] dark:text-[#34D399]"
+                    : "font-medium text-[#4A5D54] hover:bg-[#F1F6F3] hover:text-[#091510] dark:text-[#8CA398] dark:hover:bg-[#101B16] dark:hover:text-[#ECF5F0]"
                 )}
               >
                 {item.label}
@@ -123,11 +128,11 @@ export function Header() {
         </nav>
 
         {/* Right Controls: Theme Toggle & CTA Button */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <ThemeToggle />
           <a
             href="#contact"
-            className="inline-flex items-center rounded-full border border-[#115C45]/70 bg-gradient-to-r from-[#041812] via-[#072B20] to-[#051F17] px-4.5 py-2 font-sans text-xs font-medium text-[#ECFDF5] shadow-[0_4px_16px_-4px_rgba(4,28,21,0.55)] transition-all duration-300 hover:border-[#187A5C] hover:shadow-[0_6px_20px_-3px_rgba(14,77,58,0.45)] hover:scale-[1.02]"
+            className="inline-flex items-center rounded-full bg-[#052E24] px-4 py-2 font-sans text-xs font-medium text-white transition-colors duration-200 hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#07261E] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
           >
             Get in touch
           </a>
@@ -138,7 +143,7 @@ export function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0A3D2E]/15 bg-white/70 transition-colors dark:border-white/10 dark:bg-white/[0.05]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DCE7E1] bg-white transition-colors dark:border-[#1A2B23] dark:bg-[#0C1310]"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -147,20 +152,20 @@ export function Header() {
             <div className="flex w-3.5 flex-col gap-1">
               <span
                 className={cn(
-                  "h-0.5 w-full bg-[#0C1814] transition-transform duration-300 dark:bg-zinc-200",
-                  menuOpen && "translate-y-[4.5px] rotate-45"
+                  "h-0.5 w-full bg-[#091510] transition-transform duration-200 dark:bg-[#ECF5F0]",
+                  menuOpen && "translate-y-[6px] rotate-45"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full bg-[#0C1814] transition-opacity duration-300 dark:bg-zinc-200",
+                  "h-0.5 w-full bg-[#091510] transition-opacity duration-200 dark:bg-[#ECF5F0]",
                   menuOpen && "opacity-0"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full bg-[#0C1814] transition-transform duration-300 dark:bg-zinc-200",
-                  menuOpen && "-translate-y-[4.5px] -rotate-45"
+                  "h-0.5 w-full bg-[#091510] transition-transform duration-200 dark:bg-[#ECF5F0]",
+                  menuOpen && "-translate-y-[6px] -rotate-45"
                 )}
               />
             </div>
@@ -171,30 +176,30 @@ export function Header() {
       {/* Mobile Floating Dropdown Card */}
       <div
         className={cn(
-          "pointer-events-auto fixed inset-x-4 z-50 mx-auto flex max-w-[420px] flex-col gap-4 rounded-2xl border border-[#0A3D2E]/[0.15] bg-white/95 p-6 shadow-2xl backdrop-blur-md transition-all duration-300 md:hidden dark:border-[#1E3B31]/80 dark:bg-[#0B100E]/95",
-          scrolled ? "top-[64px]" : "top-[76px]",
+          "pointer-events-auto fixed inset-x-4 z-50 mx-auto flex max-w-[420px] flex-col gap-4 rounded-2xl border border-[#DCE7E1] bg-white/95 p-5 backdrop-blur-md transition-[opacity,transform] duration-200 md:hidden dark:border-[#243B31] dark:bg-[#0F1814]/95",
+          scrolled ? "top-[64px]" : "top-[72px]",
           menuOpen
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
         )}
         aria-hidden={!menuOpen}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           {siteConfig.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-base font-medium text-[#1A2E27] transition-colors hover:bg-[#07291F]/[0.06] hover:text-[#0C1814] dark:text-zinc-200 dark:hover:bg-white/[0.06] dark:hover:text-emerald-300"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#091510] transition-colors hover:bg-[#ECFDF5] hover:text-[#065F46] dark:text-[#ECF5F0] dark:hover:bg-[#07261E] dark:hover:text-[#34D399]"
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
             </a>
           ))}
         </div>
-        <div className="border-t border-[#E2EAE6] pt-4 dark:border-white/[0.08]">
+        <div className="border-t border-[#DCE7E1] pt-3.5 dark:border-[#1A2B23]">
           <a
             href="#contact"
-            className="flex w-full items-center justify-center rounded-xl border border-[#115C45]/70 bg-gradient-to-r from-[#041812] via-[#072B20] to-[#051F17] py-2.5 font-sans text-sm font-medium text-[#ECFDF5] shadow-[0_6px_20px_-4px_rgba(4,28,21,0.55)]"
+            className="flex w-full items-center justify-center rounded-full bg-[#052E24] py-2.5 font-sans text-sm font-medium text-white transition-colors hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#07261E] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
             onClick={() => setMenuOpen(false)}
           >
             Get in touch →

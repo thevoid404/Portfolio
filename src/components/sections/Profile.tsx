@@ -1,104 +1,47 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
+import {
+  animateSectionDivider,
+  animateHeadingCurtain,
+  animatePlaneSettle,
+  animateImageParallax,
+} from "@/lib/scroll-choreography";
 import { siteConfig } from "@/config/site-data";
 import { ProfileImage } from "@/components/ui/ProfileImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { ResumeButton } from "@/components/ui/ResumeButton";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function Profile() {
   const sectionRef = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      registerGsapPlugins();
-      const section = sectionRef.current;
-      const photo = photoRef.current;
-      if (!section) return;
+  useEffect(() => {
+    registerGsapPlugins();
+    const section = sectionRef.current;
+    if (!section) return;
 
-      // Bold Section Heading Reveal
-      gsap.fromTo(
-        ".section-heading-reveal",
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-
-      if (photo) {
-        // Fluid Card Entrance
-        gsap.fromTo(
-          photo,
-          {
-            opacity: 0,
-            y: 50,
-            scale: 0.96,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: photo,
-              start: "top 88%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          }
+    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        animateSectionDivider(section);
+        animateHeadingCurtain(section);
+        animatePlaneSettle(
+          Array.from(section.querySelectorAll(".plane-card"))
         );
-
-        // Tactile Scroll-Linked Image Parallax Scrub
-        gsap.fromTo(
-          ".profile-parallax-img",
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: photo,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
+        animateImageParallax(
+          Array.from(section.querySelectorAll(".profile-parallax-img"))
         );
-      }
+      });
+    }, section);
 
-      gsap.fromTo(
-        ".profile-content-reveal",
-        { opacity: 0, y: 32 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".profile-content-col",
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
+  }, []);
 
   const { profile } = siteConfig;
 
@@ -106,89 +49,70 @@ export function Profile() {
     <section
       id="profile"
       ref={sectionRef}
-      className="section-accent-glow section-accent-profile relative z-10 overflow-hidden py-14 sm:py-16 lg:py-20"
+      className="relative z-10 py-14 sm:py-16 lg:py-20"
       aria-labelledby="profile-heading"
     >
+      <SectionDivider />
       <div className="section-padding section-container">
-        <div className="profile-heading-reveal">
-          <SectionHeading
-            label="Profile"
-            title="Meet the developer behind the work"
-            description="Building clean web applications, practical AI tools, and dependable backends."
-            accent
-          />
-        </div>
+        <SectionHeading
+          label="PROFILE"
+          title="Meet the developer behind the work"
+          description="Building clean web applications, practical AI tools, and dependable backends."
+        />
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div
-            ref={photoRef}
-            className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none"
-          >
-            {/* Light mode soft emerald photo glow */}
-            <div
-              className="profile-photo-glow pointer-events-none absolute -inset-6 rounded-[2rem] opacity-60 dark:hidden"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.18) 0%, rgba(14,77,58,0.06) 50%, transparent 70%)",
-              }}
-              aria-hidden
-            />
-            {/* Dark mode deep emerald glow */}
-            <div
-              className="profile-photo-glow pointer-events-none absolute -inset-6 hidden rounded-[2rem] opacity-60 dark:block"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.2) 0%, rgba(6,78,59,0.12) 50%, transparent 70%)",
-              }}
-              aria-hidden
-            />
-            <div className="profile-photo-inner relative">
-              <ProfileImage
-                priority
-                className="w-full shadow-2xl shadow-[#0C1814]/10 dark:shadow-black/40"
-              />
-            </div>
-            <p className="mt-4 text-center font-mono text-xs text-[#7D938B] lg:text-left dark:text-muted-subtle">
+        <div className="plane-perspective grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="plane-card mx-auto w-full max-w-sm lg:col-span-5 lg:mx-0 lg:max-w-none">
+            <ProfileImage priority className="w-full" />
+            <p className="mt-3 text-center font-mono text-xs text-[#4A5D54] lg:text-left dark:text-[#8CA398]">
               {profile.tagline}
             </p>
           </div>
 
-          <div className="profile-content-col space-y-7">
-            <div className="profile-content-reveal">
+          <div className="plane-card space-y-6 lg:col-span-7">
+            <div>
               <h3
                 id="profile-heading"
-                className="text-2xl font-semibold tracking-tight text-[#0C1814] sm:text-3xl dark:text-zinc-50"
+                className="text-2xl font-semibold tracking-tight text-[#091510] sm:text-3xl dark:text-[#ECF5F0]"
               >
                 {siteConfig.name}
               </h3>
-              <p className="mt-2 text-lg text-[#4A5D56] dark:text-muted">{siteConfig.title}</p>
-              <p className="mt-1 text-sm font-medium text-[#4A5D56] dark:text-zinc-400">
-                Co-Founder at <span className="text-[#0C1814] dark:text-zinc-200">Aria</span> &amp; <span className="text-[#0C1814] dark:text-zinc-200">Nexus Studio</span>
+              <p className="mt-1.5 text-lg font-medium text-[#065F46] dark:text-[#34D399]">
+                {siteConfig.title}
+              </p>
+              <p className="mt-1 text-sm text-[#4A5D54] dark:text-[#8CA398]">
+                Co-Founder at{" "}
+                <span className="font-medium text-[#091510] dark:text-[#ECF5F0]">
+                  Aria
+                </span>{" "}
+                &amp;{" "}
+                <span className="font-medium text-[#091510] dark:text-[#ECF5F0]">
+                  Nexus Studio
+                </span>
               </p>
             </div>
 
-            <p className="profile-content-reveal text-base leading-relaxed text-[#4A5D56] dark:text-zinc-400">
+            <p className="max-w-[56ch] text-base leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
               {profile.bio}
             </p>
 
-            <ul className="profile-content-reveal flex flex-wrap gap-2.5">
+            <ul className="flex flex-wrap gap-2">
               {profile.highlights.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-[#B7E4CE] bg-[#EBF7F1] px-4 py-2 font-mono text-xs text-[#0A4D38] dark:border-emerald-500/20 dark:bg-emerald-500/[0.06] dark:text-emerald-300"
+                  className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-1.5 font-mono text-xs text-[#065F46] dark:border-[#165944] dark:bg-[#07261E]/80 dark:text-[#6EE7B7]"
                 >
                   {item}
                 </li>
               ))}
             </ul>
 
-            <div className="profile-content-reveal flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <ResumeButton variant="primary" />
-              <MagneticButton href="#projects" variant="secondary">
+              <MagneticButton href="#work" variant="secondary" className="px-5 py-2.5">
                 Selected Work
               </MagneticButton>
-              <MagneticButton href="#contact" variant="ghost">
-                Get in touch
+              <MagneticButton href="#contact" variant="ghost" className="px-4 py-2.5">
+                Get in touch →
               </MagneticButton>
             </div>
           </div>
