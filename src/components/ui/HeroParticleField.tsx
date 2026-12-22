@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 type ModeId = "engineering" | "research" | "collaborations";
 
+/** Canonical 3D coordinate centered around (0, 0, 0); +z = forward toward viewer */
 type Point3D = { x: number; y: number; z: number };
-type ColorSpec = { rgb: string; baseAlpha: number };
 
 type Particle = {
   x: number;
@@ -18,57 +18,73 @@ type Particle = {
   baseDriftVx: number;
   baseDriftVy: number;
   baseRadius: number;
-  colorIndex: 0 | 1 | 2 | 3;
-  idleDepth: number;
-  depth: number;
-  oscPhaseX: number;
-  oscPhaseY: number;
-  oscFreqX: number;
-  oscFreqY: number;
-  oscAmp: number;
   stiffness: number;
+  shimmerPhase: number;
+  shimmerFreq: number;
+  intensity: number;
+  visibility: number;
+  depth: number; // normalized [0..1], 0 = back, 1 = front
+  idleDepth: number;
+  isIdleVisible: boolean;
 };
 
-const PARTICLE_COUNT = 640;
 const RELEASE_DELAY_MS = 1200;
-const REPULSE_RADIUS = 65;
-const LINE_DIST = 26;
-const LINE_DIST_SQ = LINE_DIST * LINE_DIST;
-const FOCAL_LENGTH = 460;
-const DEPTH_BUCKETS = 5;
-const MORPH_STRIDE = 211; // coprime with 640 (gcd(211, 640) = 1)
+const REPULSE_RADIUS = 78;
+const REPULSE_RADIUS_SQ = REPULSE_RADIUS * REPULSE_RADIUS;
+const PROXIMITY_RADIUS = REPULSE_RADIUS * 1.15;
+const PROXIMITY_RADIUS_SQ = PROXIMITY_RADIUS * PROXIMITY_RADIUS;
+const MAX_PUSH = 34;
+const IDLE_VISIBLE_COUNT = 260;
+const FOCAL_LENGTH = 520;
+const DEPTH_BANDS = 4;
+const COLOR_STEPS = 12;
 
-// Preserved soft, airy sage-emerald & muted mint-slate tones (no harsh dark dots)
-const LIGHT_PALETTE: readonly ColorSpec[] = [
-  { rgb: "16, 110, 82", baseAlpha: 0.36 },
-  { rgb: "74, 122, 104", baseAlpha: 0.30 },
-  { rgb: "16, 185, 129", baseAlpha: 0.34 },
-  { rgb: "6, 95, 70", baseAlpha: 0.50 },
-];
+type RGBA = [number, number, number, number];
 
-const DARK_PALETTE: readonly ColorSpec[] = [
-  { rgb: "140, 185, 165", baseAlpha: 0.34 },
-  { rgb: "52, 211, 153", baseAlpha: 0.36 },
-  { rgb: "16, 185, 129", baseAlpha: 0.26 },
-  { rgb: "110, 231, 183", baseAlpha: 0.52 },
-];
-
-// Restrained 2.5D bucket alpha multipliers (back -> front: 0.58x -> 1.0x)
-const BUCKET_ALPHA_FACTORS = Array.from(
-  { length: DEPTH_BUCKETS },
-  (_, b) => 0.58 + (b / (DEPTH_BUCKETS - 1)) * 0.42
-);
-
-function buildFillTable(palette: readonly ColorSpec[]): string[][] {
-  return palette.map((c) =>
-    BUCKET_ALPHA_FACTORS.map(
-      (f) => `rgba(${c.rgb}, ${(c.baseAlpha * f).toFixed(3)})`
-    )
-  );
+function lerpRgbaTuple(a: RGBA, b: RGBA, t: number): RGBA {
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t),
+    a[3] + (b[3] - a[3]) * t,
+  ];
 }
 
-const LIGHT_FILLS = buildFillTable(LIGHT_PALETTE);
-const DARK_FILLS = buildFillTable(DARK_PALETTE);
+/**
+ * Precomputed [depthBand][colorStep] fill tables:
+ * - Resting alpha modulates 0.62x (back) -> 1.0x (front)
+ * - Displaced/hovered emerald dots blend cleanly up to 1.0x crisp brightness regardless of depth
+ */
+function buildDepthColorTable(rest: RGBA, mid: RGBA, peak: RGBA): string[][] {
+  return Array.from({ length: DEPTH_BANDS }, (_, db) => {
+    const depthFactor = 0.62 + (db / (DEPTH_BANDS - 1)) * 0.38;
+    return Array.from({ length: COLOR_STEPS }, (_, cs) => {
+      const t = cs / (COLOR_STEPS - 1);
+      const [r, g, b, baseA] =
+        t < 0.55
+          ? lerpRgbaTuple(rest, mid, t / 0.55)
+          : lerpRgbaTuple(mid, peak, (t - 0.55) / 0.45);
+      // Smoothly lift alpha factor toward 1.0 as emerald hover intensity rises
+      const effectiveDepth = depthFactor + (1 - depthFactor) * Math.min(1, t * 1.35);
+      const a = +(baseA * effectiveDepth).toFixed(3);
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    });
+  });
+}
+
+// Light Mode: Muted sage-pine -> Deep Forest -> Crisp Emerald
+const LIGHT_FILLS = buildDepthColorTable(
+  [105, 134, 121, 0.48],
+  [5, 150, 105, 0.92],
+  [16, 185, 129, 0.95]
+);
+
+// Dark Mode: Quiet muted pine-slate -> Luminous Emerald -> Bright Mint
+const DARK_FILLS = buildDepthColorTable(
+  [110, 145, 128, 0.42],
+  [52, 211, 153, 0.96],
+  [110, 231, 183, 0.92]
+);
 
 const TABS: { id: ModeId; index: string; label: string }[] = [
   { id: "engineering", index: "01", label: "Engineering" },
@@ -91,357 +107,391 @@ const MODE_CTA: Record<ModeId, { label: string; href: string }> = {
   },
 };
 
-/** Deterministic bell-curve jitter in [-1, 1] for crisp sculptural thickness */
-function seededJitter(seed: number): number {
-  const r1 = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  const r2 = Math.sin(seed * 269.5 + 183.3) * 43758.5453;
-  const u1 = r1 - Math.floor(r1);
-  const u2 = r2 - Math.floor(r2);
-  return u1 + u2 - 1;
-}
+/** Draw razor-sharp symmetric `{ • • • }` onto the offscreen sampling canvas */
+function drawEngineeringTemplate(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  s: number
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = "#000000";
+  ctx.fillStyle = "#000000";
+  ctx.lineWidth = 17 * s;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
 
-type CubicBezier2D = [
-  [number, number],
-  [number, number],
-  [number, number],
-  [number, number],
-];
+  const drawLeftBrace = () => {
+    ctx.beginPath();
+    ctx.moveTo(-62 * s, -90 * s);
+    ctx.bezierCurveTo(-80 * s, -90 * s, -86 * s, -72 * s, -86 * s, -48 * s);
+    ctx.bezierCurveTo(-86 * s, -18 * s, -92 * s, -6 * s, -110 * s, 0);
+    ctx.bezierCurveTo(-92 * s, 6 * s, -86 * s, 18 * s, -86 * s, 48 * s);
+    ctx.bezierCurveTo(-86 * s, 72 * s, -80 * s, 90 * s, -62 * s, 90 * s);
+    ctx.stroke();
+  };
 
-function evalCubic(
-  seg: CubicBezier2D,
-  t: number
-): { x: number; y: number; dx: number; dy: number } {
-  const mt = 1 - t;
-  const mt2 = mt * mt;
-  const t2 = t * t;
-  const [p0, p1, p2, p3] = seg;
-  const x =
-    mt2 * mt * p0[0] +
-    3 * mt2 * t * p1[0] +
-    3 * mt * t2 * p2[0] +
-    t2 * t * p3[0];
-  const y =
-    mt2 * mt * p0[1] +
-    3 * mt2 * t * p1[1] +
-    3 * mt * t2 * p2[1] +
-    t2 * t * p3[1];
-  const dx =
-    3 * mt2 * (p1[0] - p0[0]) +
-    6 * mt * t * (p2[0] - p1[0]) +
-    3 * t2 * (p3[0] - p2[0]);
-  const dy =
-    3 * mt2 * (p1[1] - p0[1]) +
-    6 * mt * t * (p2[1] - p1[1]) +
-    3 * t2 * (p3[1] - p2[1]);
-  return { x, y, dx, dy };
-}
+  drawLeftBrace();
+  ctx.save();
+  ctx.scale(-1, 1);
+  drawLeftBrace();
+  ctx.restore();
 
-/** Sample a chain of cubic Bezier curves evenly by arc length with ribbon + Z thickness */
-function sampleBezierBrace(
-  curves: CubicBezier2D[],
-  count: number,
-  ribbonWidth: number,
-  zDepth: number,
-  seedStart: number
-): Point3D[] {
-  const stepsPerSeg = 48;
-  const samples: { x: number; y: number; nx: number; ny: number; s: number }[] =
-    [];
-  let totalLen = 0;
-  let prevX = curves[0][0][0];
-  let prevY = curves[0][0][1];
-
-  curves.forEach((seg) => {
-    for (let i = 0; i <= stepsPerSeg; i += 1) {
-      const t = i / stepsPerSeg;
-      const pt = evalCubic(seg, t);
-      const len = Math.hypot(pt.x - prevX, pt.y - prevY);
-      totalLen += len;
-      prevX = pt.x;
-      prevY = pt.y;
-      const dLen = Math.hypot(pt.dx, pt.dy) || 1;
-      samples.push({
-        x: pt.x,
-        y: pt.y,
-        nx: -pt.dy / dLen,
-        ny: pt.dx / dLen,
-        s: totalLen,
-      });
-    }
+  const dotRadius = 13.5 * s;
+  [-40 * s, 0, 40 * s].forEach((dx) => {
+    ctx.beginPath();
+    ctx.arc(dx, 0, dotRadius, 0, Math.PI * 2);
+    ctx.fill();
   });
 
-  const out: Point3D[] = [];
-  const halfRibbon = ribbonWidth * 0.5;
-  let cursor = 0;
-  for (let i = 0; i < count; i += 1) {
-    const targetS = (i / (count - 1)) * totalLen;
-    while (cursor < samples.length - 1 && samples[cursor].s < targetS) {
-      cursor += 1;
+  ctx.restore();
+}
+
+/** Structured 2.5D Z-depth for `{ • • • }` */
+function engineeringDepth(x: number, y: number, s: number): number {
+  const dotRadius = 13.5 * s;
+  const dotCenters = [-40 * s, 0, 40 * s];
+
+  for (const dx of dotCenters) {
+    const dist = Math.hypot(x - dx, y);
+    if (dist <= dotRadius + 2.5 * s) {
+      // Subtle 3D button/sphere dome: +16 at center tapering smoothly to +8 at rim
+      const norm = Math.min(1, dist / dotRadius);
+      return (16 - norm * norm * 8) * s;
     }
-    const sm = samples[cursor];
-    const across = seededJitter(seedStart + i * 3) * halfRibbon;
-    const z = seededJitter(seedStart + i * 3 + 1) * zDepth;
-    out.push({
-      x: sm.x + sm.nx * across,
-      y: sm.y + sm.ny * across,
-      z,
-    });
   }
-  return out;
+
+  // Outer curly braces recessed at -10 with subtle horizontal contour bevel
+  const absX = Math.abs(x);
+  const bevel = Math.max(0, Math.min(1, (absX - 62 * s) / (48 * s)));
+  return (-10 - bevel * 6) * s;
 }
 
-/**
- * 01 Engineering — Sculptural `{ • • • }` (Curly Braces + 3 Core Dots)
- * Left brace (235 dots) + Right brace (235 dots) + 3 center spheres (57, 56, 57 = 170 dots).
- */
-function buildEngineering25D(scale: number): Point3D[] {
-  const s = scale;
-  const ribbon = 11.5 * s;
-  const zThick = 10 * s;
+/** Draw crisp symmetric `3 -> 4 -> 2` Neural Network onto the offscreen sampling canvas */
+function drawResearchTemplate(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  s: number
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = "#000000";
 
-  // Well-proportioned typographic left curly brace `{` (height ~176s, total width ~205s)
-  const leftCurves: CubicBezier2D[] = [
-    // Top curl curving inward to vertical stem
-    [
-      [-60 * s, -88 * s],
-      [-76 * s, -88 * s],
-      [-82 * s, -72 * s],
-      [-82 * s, -52 * s],
-    ],
-    // Upper vertical stem pinching sharply out to left peak
-    [
-      [-82 * s, -52 * s],
-      [-82 * s, -22 * s],
-      [-88 * s, -8 * s],
-      [-104 * s, 0],
-    ],
-    // Left peak curving back into lower vertical stem
-    [
-      [-104 * s, 0],
-      [-88 * s, 8 * s],
-      [-82 * s, 22 * s],
-      [-82 * s, 52 * s],
-    ],
-    // Bottom curl
-    [
-      [-82 * s, 52 * s],
-      [-82 * s, 72 * s],
-      [-76 * s, 88 * s],
-      [-60 * s, 88 * s],
-    ],
+  const layers = [
+    { x: -94 * s, ys: [-62 * s, 0, 62 * s] },
+    { x: 0, ys: [-82 * s, -27 * s, 27 * s, 82 * s] },
+    { x: 94 * s, ys: [-36 * s, 36 * s] },
   ];
 
-  const leftBrace = sampleBezierBrace(leftCurves, 235, ribbon, zThick, 17);
-  const rightBrace = leftBrace.map((p) => ({ x: -p.x, y: p.y, z: -p.z }));
+  const nodeR = 15.5 * s;
+  const ringWidth = 7.5 * s;
+  const edgeWidth = 5 * s;
+  const edgeClear = nodeR + ringWidth * 0.5 + 5.5 * s;
 
-  // 3 Center Ellipsis Nodes `• • •` (57, 56, 57 = 170 dots)
-  const centers = [
-    { cx: -34 * s, count: 57 },
-    { cx: 0, count: 56 },
-    { cx: 34 * s, count: 57 },
-  ];
-  const dotR = 10.5 * s;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const dots: Point3D[] = [];
+  ctx.lineWidth = edgeWidth;
+  ctx.lineCap = "round";
 
-  centers.forEach(({ cx, count }, groupIdx) => {
-    for (let i = 0; i < count; i += 1) {
-      // Uniform-ish Fibonacci sphere surface + subtle fill
-      const yNorm = 1 - (i / (count - 1)) * 2;
-      const rSlice = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
-      const theta = golden * i;
-      const fill = 0.72 + (Math.abs(seededJitter(500 + groupIdx * 99 + i)) * 0.28);
-      const r = dotR * fill;
-      dots.push({
-        x: cx + Math.cos(theta) * rSlice * r,
-        y: yNorm * r,
-        z: Math.sin(theta) * rSlice * r + (groupIdx === 1 ? 8 * s : -4 * s),
-      });
+  const drawEdgesBetween = (
+    aLayer: { x: number; ys: number[] },
+    bLayer: { x: number; ys: number[] }
+  ) => {
+    for (const ya of aLayer.ys) {
+      for (const yb of bLayer.ys) {
+        const dx = bLayer.x - aLayer.x;
+        const dy = yb - ya;
+        const len = Math.hypot(dx, dy) || 1;
+        if (len <= edgeClear * 2) continue;
+        const ux = dx / len;
+        const uy = dy / len;
+        ctx.beginPath();
+        ctx.moveTo(aLayer.x + ux * edgeClear, ya + uy * edgeClear);
+        ctx.lineTo(bLayer.x - ux * edgeClear, yb - uy * edgeClear);
+        ctx.stroke();
+      }
     }
-  });
+  };
 
-  return [...leftBrace, ...rightBrace, ...dots].slice(0, PARTICLE_COUNT);
-}
+  drawEdgesBetween(layers[0], layers[1]);
+  drawEdgesBetween(layers[1], layers[2]);
 
-/**
- * 02 Research — Minimalist 3-Layer Neural Network (3 -> 4 -> 2)
- * 9 crisp hollow-ring + core nodes (44 dots each = 396 dots) +
- * 20 clean synaptic pathways stopping well outside node perimeters (244 dots).
- */
-function buildResearch25D(scale: number): Point3D[] {
-  const s = scale;
-  const layers: { x: number; z: number; ys: number[] }[] = [
-    { x: -86 * s, z: -12 * s, ys: [-58 * s, 0, 58 * s] },
-    { x: 0, z: 14 * s, ys: [-76 * s, -25 * s, 25 * s, 76 * s] },
-    { x: 86 * s, z: -8 * s, ys: [-34 * s, 34 * s] },
-  ];
-
-  const nodeRadius = 13 * s;
-  const ringDots = 32;
-  const coreDots = 12;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const points: Point3D[] = [];
-  let seed = 101;
-
-  // 9 crisp circular nodes (44 * 9 = 396 dots)
+  ctx.lineWidth = ringWidth;
   layers.forEach((layer) => {
     layer.ys.forEach((ny) => {
-      // Crisp hollow ring perimeter
-      for (let i = 0; i < ringDots; i += 1) {
-        const a = (i / ringDots) * Math.PI * 2;
-        const rJ = seededJitter(seed++) * (1.1 * s);
-        points.push({
-          x: layer.x + Math.cos(a) * (nodeRadius + rJ),
-          y: ny + Math.sin(a) * (nodeRadius + rJ),
-          z: layer.z + seededJitter(seed++) * (2.5 * s),
-        });
-      }
-      // Subtle dense center core
-      for (let i = 0; i < coreDots; i += 1) {
-        const r = Math.sqrt((i + 0.5) / coreDots) * (4.6 * s);
-        const a = i * golden;
-        points.push({
-          x: layer.x + Math.cos(a) * r,
-          y: ny + Math.sin(a) * r,
-          z: layer.z + 2 * s,
-        });
-      }
+      ctx.beginPath();
+      ctx.arc(layer.x, ny, nodeR, 0, Math.PI * 2);
+      ctx.stroke();
     });
   });
 
-  // 20 clean synaptic pathways (12 left->center + 8 center->right), stopping at perimeter margin
-  const edges: [Point3D, Point3D][] = [];
-  for (const y0 of layers[0].ys) {
-    for (const y1 of layers[1].ys) {
-      edges.push([
-        { x: layers[0].x, y: y0, z: layers[0].z },
-        { x: layers[1].x, y: y1, z: layers[1].z },
-      ]);
-    }
-  }
-  for (const y1 of layers[1].ys) {
-    for (const y2 of layers[2].ys) {
-      edges.push([
-        { x: layers[1].x, y: y1, z: layers[1].z },
-        { x: layers[2].x, y: y2, z: layers[2].z },
-      ]);
-    }
+  ctx.restore();
+}
+
+/** Structured 2.5D Z-depth for `3 -> 4 -> 2` Neural Network */
+function researchDepth(x: number, y: number, s: number): number {
+  const colSpan = 94 * s;
+  // Interpolate smoothly between column planes: Left (-14), Center (+14), Right (+4)
+  let z: number;
+  if (x <= 0) {
+    const t = Math.max(0, Math.min(1, (x + colSpan) / colSpan));
+    z = (-14 + t * 28) * s;
+  } else {
+    const t = Math.max(0, Math.min(1, x / colSpan));
+    z = (14 - t * 10) * s;
   }
 
-  const remaining = PARTICLE_COUNT - points.length; // 244
-  const margin = nodeRadius + 4.5 * s;
-  const basePerEdge = Math.floor(remaining / edges.length); // 12
-  let extra = remaining - basePerEdge * edges.length; // 4
+  // Push the 9 circular node rings +6 forward relative to connecting lines (+ subtle emboss)
+  const layers = [
+    { x: -94 * s, ys: [-62 * s, 0, 62 * s] },
+    { x: 0, ys: [-82 * s, -27 * s, 27 * s, 82 * s] },
+    { x: 94 * s, ys: [-36 * s, 36 * s] },
+  ];
+  const nodeR = 15.5 * s;
+  const ringOuter = nodeR + 4.8 * s;
 
-  edges.forEach(([a, b]) => {
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const dz = b.z - a.z;
-    const len = Math.hypot(dx, dy, dz) || 1;
-    const tStart = margin / len;
-    const tEnd = 1 - margin / len;
-    const count = basePerEdge + (extra > 0 ? 1 : 0);
-    if (extra > 0) extra -= 1;
-
-    for (let i = 0; i < count; i += 1) {
-      const f = count === 1 ? 0.5 : i / (count - 1);
-      const t = tStart + (tEnd - tStart) * f;
-      points.push({
-        x: a.x + dx * t,
-        y: a.y + dy * t,
-        z: a.z + dz * t,
-      });
+  for (const layer of layers) {
+    if (Math.abs(x - layer.x) > ringOuter) continue;
+    for (const ny of layer.ys) {
+      const dist = Math.hypot(x - layer.x, y - ny);
+      if (dist <= ringOuter) {
+        const edgeDist = Math.abs(dist - nodeR);
+        const emboss = Math.max(0, 1 - edgeDist / (4.5 * s)) * 2 * s;
+        return z + 6 * s + emboss;
+      }
     }
-  });
+  }
 
-  return points.slice(0, PARTICLE_COUNT);
+  return z;
+}
+
+/** Draw crisp symmetric interlocking dual rings with clean weave gaps */
+function drawCollaborationsTemplate(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  s: number
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  const offsetX = 42 * s;
+  const r = 74 * s;
+  const ringWidth = 17.5 * s;
+  const gapWidth = ringWidth + 13 * s;
+  const crossY = Math.sqrt(Math.max(0, r * r - offsetX * offsetX));
+
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = ringWidth;
+
+  // Left ring
+  ctx.beginPath();
+  ctx.arc(-offsetX, 0, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Clear symmetric weave gap at bottom intersection (right ring passes over at bottom)
+  const bottomRightAngle = Math.atan2(crossY, -offsetX);
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineWidth = gapWidth;
+  ctx.beginPath();
+  ctx.arc(offsetX, 0, r, bottomRightAngle - 0.34, bottomRightAngle + 0.34);
+  ctx.stroke();
+  ctx.restore();
+
+  // Right ring
+  ctx.beginPath();
+  ctx.arc(offsetX, 0, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Clear weave gap at top intersection and redraw left ring arc over top
+  const topLeftAngle = Math.atan2(-crossY, offsetX);
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineWidth = gapWidth;
+  ctx.beginPath();
+  ctx.arc(-offsetX, 0, r, topLeftAngle - 0.34, topLeftAngle + 0.34);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.lineWidth = ringWidth;
+  ctx.beginPath();
+  ctx.arc(-offsetX, 0, r, topLeftAngle - 0.42, topLeftAngle + 0.42);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/** Structured 2.5D opposite-tilted depth for Interlocking Dual Rings */
+function collaborationsDepth(x: number, y: number, s: number): number {
+  const offsetX = 42 * s;
+  const r = 74 * s;
+  const dLeft = Math.abs(Math.hypot(x + offsetX, y) - r);
+  const dRight = Math.abs(Math.hypot(x - offsetX, y) - r);
+  const isLeft = dLeft <= dRight;
+
+  const ringDist = isLeft ? dLeft : dRight;
+  const emboss = Math.max(0, 1 - ringDist / (9 * s)) * 2 * s;
+
+  // Opposite horizontal depth tilts + slight vertical weave slope so top/bottom visibly interlock
+  if (isLeft) {
+    return (x + offsetX) * 0.28 - y * 0.12 + emboss;
+  }
+  return -(x - offsetX) * 0.28 + y * 0.12 + emboss;
 }
 
 /**
- * 03 Collaborations — Refined 2.5D Interlocking Dual Rings
- * Two overlapping sculptural rings (320 dots each = 640), centered at x = +-40s,
- * radius ~66s, band thickness ~12.5s, tilted oppositely so they genuinely interlock in depth.
+ * Scan offscreen canvas on a strict uniform Cartesian grid `(gx, gy)`
+ * returning centered 3D coordinates `(tx, ty, tz)` for every cell with alpha > 128.
  */
-function buildCollaborations25D(scale: number): Point3D[] {
-  const s = scale;
-  const perRing = PARTICLE_COUNT / 2; // 320
-  const radius = 66 * s;
-  const bandHalf = 6.25 * s; // 12.5s total band width
-  const zHalf = 4 * s;
-  const offset = 40 * s;
-
-  const configs = [
-    { cx: -offset, tiltY: (18 * Math.PI) / 180, tiltX: (12 * Math.PI) / 180 },
-    { cx: offset, tiltY: (-18 * Math.PI) / 180, tiltX: (-12 * Math.PI) / 180 },
-  ];
-
+function sampleCartesianGrid3D(
+  offCtx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  spacing: number,
+  zFn?: (rx: number, ry: number) => number
+): Point3D[] {
+  const img = offCtx.getImageData(0, 0, w, h).data;
+  const cx = w * 0.5;
+  const cy = h * 0.5;
   const points: Point3D[] = [];
-  let seed = 211;
 
-  configs.forEach(({ cx, tiltY, tiltX }) => {
-    const cosY = Math.cos(tiltY);
-    const sinY = Math.sin(tiltY);
-    const cosX = Math.cos(tiltX);
-    const sinX = Math.sin(tiltX);
+  const cols = Math.floor((w - spacing) / spacing);
+  const rows = Math.floor((h - spacing) / spacing);
+  const startX = (w - cols * spacing) * 0.5;
+  const startY = (h - rows * spacing) * 0.5;
 
-    for (let i = 0; i < perRing; i += 1) {
-      const t = (i / perRing) * Math.PI * 2;
-      const rJ = seededJitter(seed++) * bandHalf;
-      const rr = radius + rJ;
-      const x0 = Math.cos(t) * rr;
-      const y0 = Math.sin(t) * rr;
-      const z0 = seededJitter(seed++) * zHalf;
-
-      // Tilt around X then Y so top/bottom crossings genuinely interlock in 2.5D depth
-      const y1 = y0 * cosX - z0 * sinX;
-      const z1 = y0 * sinX + z0 * cosX;
-      const x2 = x0 * cosY + z1 * sinY;
-      const z2 = -x0 * sinY + z1 * cosY;
-
-      points.push({ x: cx + x2, y: y1, z: z2 });
+  for (let row = 0; row <= rows; row += 1) {
+    const gy = startY + row * spacing;
+    const py = Math.min(h - 1, Math.max(0, Math.round(gy)));
+    for (let col = 0; col <= cols; col += 1) {
+      const gx = startX + col * spacing;
+      const px = Math.min(w - 1, Math.max(0, Math.round(gx)));
+      if (img[(py * w + px) * 4 + 3] > 128) {
+        const rx = gx - cx;
+        const ry = gy - cy;
+        points.push({ x: rx, y: ry, z: zFn ? zFn(rx, ry) : 0 });
+      }
     }
-  });
-
-  return points.slice(0, PARTICLE_COUNT);
-}
-
-/** Permute point array with coprime stride so transitions stream organically */
-function permutePoints(pts: Point3D[]): Point3D[] {
-  const out = new Array<Point3D>(pts.length);
-  for (let i = 0; i < pts.length; i += 1) {
-    out[i] = pts[(i * MORPH_STRIDE) % pts.length];
   }
-  return out;
+
+  return points;
 }
 
-function createParticles(w: number, h: number): Particle[] {
-  const pad = 18;
-  return Array.from({ length: PARTICLE_COUNT }, () => {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 0.2 + Math.random() * 0.34;
-    const roll = Math.random();
-    const colorIndex: 0 | 1 | 2 | 3 =
-      roll < 0.38 ? 0 : roll < 0.72 ? 1 : roll < 0.88 ? 2 : 3;
-    const idleDepth = 0.25 + Math.random() * 0.68;
-    return {
-      x: pad + Math.random() * Math.max(10, w - pad * 2),
-      y: pad + Math.random() * Math.max(10, h - pad * 2),
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      baseDriftVx: Math.cos(angle) * speed,
-      baseDriftVy: Math.sin(angle) * speed,
-      baseRadius: 1.5 + Math.random() * 0.8,
-      colorIndex,
-      idleDepth,
-      depth: idleDepth,
-      oscPhaseX: Math.random() * Math.PI * 2,
-      oscPhaseY: Math.random() * Math.PI * 2,
-      oscFreqX: 4.2 + Math.random() * 3.4,
-      oscFreqY: 4.2 + Math.random() * 3.4,
-      oscAmp: 1.1 + Math.random() * 0.8,
-      stiffness: 0.028 + Math.random() * 0.02,
-    };
-  });
+/**
+ * Sample all 3 silhouettes with shared uniform Cartesian grid spacing (~1,300–1,600 dots)
+ * and structured 2.5D Z-depth.
+ */
+function buildMatrixTargets3D(
+  w: number,
+  h: number
+): Record<ModeId, Point3D[]> {
+  const off = document.createElement("canvas");
+  off.width = w;
+  off.height = h;
+  const offCtx = off.getContext("2d", { willReadFrequently: true });
+  if (!offCtx) {
+    return { engineering: [], research: [], collaborations: [] };
+  }
+
+  const cx = w * 0.5;
+  const cy = h * 0.5;
+  const s = Math.min((h * 0.76) / 196, (w * 0.84) / 248, 1.24);
+
+  const renderAndSample = (
+    draw: (ctx: CanvasRenderingContext2D, cx: number, cy: number, s: number) => void,
+    spacing: number,
+    zFn?: (rx: number, ry: number) => number
+  ) => {
+    offCtx.clearRect(0, 0, w, h);
+    draw(offCtx, cx, cy, s);
+    return sampleCartesianGrid3D(offCtx, w, h, spacing, zFn);
+  };
+
+  let spacing = 4.6;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const sampleCount = renderAndSample(drawEngineeringTemplate, spacing).length;
+    if (sampleCount >= 1280 && sampleCount <= 1620) break;
+    const ratio = Math.sqrt(sampleCount / 1450);
+    spacing = Math.max(3.6, Math.min(5.6, spacing * ratio));
+  }
+
+  const engineering = renderAndSample(
+    drawEngineeringTemplate,
+    spacing,
+    (rx, ry) => engineeringDepth(rx, ry, s)
+  );
+  const research = renderAndSample(
+    drawResearchTemplate,
+    spacing,
+    (rx, ry) => researchDepth(rx, ry, s)
+  );
+  const collaborations = renderAndSample(
+    drawCollaborationsTemplate,
+    spacing,
+    (rx, ry) => collaborationsDepth(rx, ry, s)
+  );
+
+  // Coprime shuffle for graceful full-field morphing between shapes
+  const shuffle = (pts: Point3D[]) => {
+    const n = pts.length;
+    if (n < 5) return pts;
+    let stride = Math.max(3, Math.floor(n * 0.37));
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    while (gcd(stride, n) !== 1) stride += 1;
+    const out = new Array<Point3D>(n);
+    for (let i = 0; i < n; i += 1) {
+      out[i] = pts[(i * stride) % n];
+    }
+    return out;
+  };
+
+  return {
+    engineering: shuffle(engineering),
+    research: shuffle(research),
+    collaborations: shuffle(collaborations),
+  };
+}
+
+function createParticle(w: number, h: number, idx: number): Particle {
+  const pad = 14;
+  const angle = Math.random() * Math.PI * 2;
+  const speed = 0.16 + Math.random() * 0.28;
+  const idleDepth = 0.25 + Math.random() * 0.65;
+  return {
+    x: pad + Math.random() * Math.max(10, w - pad * 2),
+    y: pad + Math.random() * Math.max(10, h - pad * 2),
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    baseDriftVx: Math.cos(angle) * speed,
+    baseDriftVy: Math.sin(angle) * speed,
+    baseRadius: 1.35 + (idx % 3) * 0.1,
+    stiffness: 0.035 + Math.random() * 0.023,
+    shimmerPhase: Math.random() * Math.PI * 2,
+    shimmerFreq: 1.6 + Math.random() * 1.4,
+    intensity: 0,
+    visibility: idx < IDLE_VISIBLE_COUNT ? 1 : 0,
+    depth: idleDepth,
+    idleDepth,
+    isIdleVisible: idx < IDLE_VISIBLE_COUNT,
+  };
+}
+
+function syncParticlePool(
+  pool: Particle[],
+  neededCount: number,
+  w: number,
+  h: number
+): Particle[] {
+  const targetCount = Math.max(IDLE_VISIBLE_COUNT, neededCount);
+  if (pool.length < targetCount) {
+    for (let i = pool.length; i < targetCount; i += 1) {
+      pool.push(createParticle(w, h, i));
+    }
+  } else if (pool.length > targetCount) {
+    pool.length = targetCount;
+  }
+  return pool;
 }
 
 export function HeroParticleField() {
@@ -478,11 +528,7 @@ export function HeroParticleField() {
   const drawStaticRef = useRef<(() => void) | null>(null);
   const particlesRef = useRef<Particle[]>([]);
   const targetsRef = useRef<Record<ModeId, Point3D[]> | null>(null);
-  const sizeRef = useRef<{ w: number; h: number; shapeScale: number }>({
-    w: 0,
-    h: 0,
-    shapeScale: 1,
-  });
+  const sizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
 
   useEffect(() => {
     activeModeRef.current = activeMode;
@@ -529,15 +575,18 @@ export function HeroParticleField() {
     let rafId: number | null = null;
     let lastTime = performance.now();
     let elapsed = 0;
-    let smoothTiltX = 0;
-    let smoothTiltY = 0;
+    let smoothTiltYaw = 0;
+    let smoothTiltPitch = 0;
 
-    // Preallocated bucket lists for back-to-front painter's order
-    const buckets: number[][] = Array.from({ length: DEPTH_BUCKETS * 4 }, () => []);
+    // Preallocated buckets: [depthBand * COLOR_STEPS + colorStep]
+    const buckets: number[][] = Array.from(
+      { length: DEPTH_BANDS * COLOR_STEPS },
+      () => []
+    );
 
     const rebuildSize = () => {
       const rect = box.getBoundingClientRect();
-      const w = Math.max(160, Math.round(rect.width));
+      const w = Math.max(200, Math.round(rect.width));
       const h = Math.max(220, Math.round(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -545,27 +594,31 @@ export function HeroParticleField() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit crisp 2.5D sculptures comfortably inside desktop and mobile viewports
-      const shapeScale = Math.min(w / 260, h / 245, 1.15);
-      sizeRef.current = { w, h, shapeScale };
+      sizeRef.current = { w, h };
 
-      targetsRef.current = {
-        engineering: permutePoints(buildEngineering25D(shapeScale)),
-        research: permutePoints(buildResearch25D(shapeScale)),
-        collaborations: permutePoints(buildCollaborations25D(shapeScale)),
-      };
+      const targets = buildMatrixTargets3D(w, h);
+      targetsRef.current = targets;
 
-      if (particlesRef.current.length !== PARTICLE_COUNT) {
-        particlesRef.current = createParticles(w, h);
-      } else {
-        particlesRef.current.forEach((p) => {
-          p.x = Math.min(Math.max(p.x, 12), w - 12);
-          p.y = Math.min(Math.max(p.y, 12), h - 12);
-        });
-      }
+      const maxCount = Math.max(
+        targets.engineering.length,
+        targets.research.length,
+        targets.collaborations.length
+      );
+
+      particlesRef.current = syncParticlePool(
+        particlesRef.current,
+        maxCount,
+        w,
+        h
+      );
+
+      particlesRef.current.forEach((p) => {
+        p.x = Math.min(Math.max(p.x, 12), w - 12);
+        p.y = Math.min(Math.max(p.y, 12), h - 12);
+      });
     };
 
-    const projectPoint = (
+    const project3D = (
       pt: Point3D,
       cx: number,
       cy: number,
@@ -574,43 +627,26 @@ export function HeroParticleField() {
       cosX: number,
       sinX: number
     ) => {
+      // Yaw around Y-axis
       const x1 = pt.x * cosY + pt.z * sinY;
       const z1 = -pt.x * sinY + pt.z * cosY;
+      // Pitch around X-axis
       const y2 = pt.y * cosX - z1 * sinX;
       const z2 = pt.y * sinX + z1 * cosX;
-      const persp = FOCAL_LENGTH / (FOCAL_LENGTH + z2);
+      // Soft perspective (+z = forward toward viewer)
+      const persp = FOCAL_LENGTH / Math.max(120, FOCAL_LENGTH - z2);
       return {
         sx: cx + x1 * persp,
         sy: cy + y2 * persp,
-        z: z2,
+        zRot: z2,
       };
     };
 
-    const drawLines = (particles: Particle[], isDark: boolean) => {
-      const rgb = isDark ? "140, 185, 165" : "16, 110, 82";
-      ctx.lineWidth = 0.6;
-      const step = 4;
-      for (let i = 0; i < particles.length; i += step) {
-        const a = particles[i];
-        for (let j = i + step; j < particles.length; j += step) {
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < LINE_DIST_SQ) {
-            const dist = Math.sqrt(d2);
-            const alpha = (1 - dist / LINE_DIST) * 0.08;
-            ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-    };
-
-    const renderParticles = (particles: Particle[], isDark: boolean) => {
+    const renderFrame = (
+      particles: Particle[],
+      isDark: boolean,
+      pointer: { x: number; y: number; active: boolean }
+    ) => {
       const fillTable = isDark ? DARK_FILLS : LIGHT_FILLS;
 
       for (let k = 0; k < buckets.length; k += 1) {
@@ -618,65 +654,104 @@ export function HeroParticleField() {
       }
 
       for (let i = 0; i < particles.length; i += 1) {
-        const d = particles[i].depth;
-        const b = Math.max(
-          0,
-          Math.min(DEPTH_BUCKETS - 1, Math.floor(d * DEPTH_BUCKETS))
+        const p = particles[i];
+        if (p.visibility <= 0.03) continue;
+        const db = Math.min(
+          DEPTH_BANDS - 1,
+          Math.max(0, Math.floor(p.depth * DEPTH_BANDS))
         );
-        buckets[b * 4 + particles[i].colorIndex].push(i);
+        const cs = Math.min(
+          COLOR_STEPS - 1,
+          Math.max(0, Math.round(p.intensity * (COLOR_STEPS - 1)))
+        );
+        buckets[db * COLOR_STEPS + cs].push(i);
       }
 
-      for (let b = 0; b < DEPTH_BUCKETS; b += 1) {
-        for (let c = 0; c < 4; c += 1) {
-          const list = buckets[b * 4 + c];
+      // Draw back-to-front across 4 depth bands x 12 ignition steps (zero ctx.shadowBlur)
+      for (let db = 0; db < DEPTH_BANDS; db += 1) {
+        for (let cs = 0; cs < COLOR_STEPS; cs += 1) {
+          const list = buckets[db * COLOR_STEPS + cs];
           if (list.length === 0) continue;
-          ctx.fillStyle = fillTable[c][b];
+          ctx.fillStyle = fillTable[db][cs];
           ctx.beginPath();
           for (let j = 0; j < list.length; j += 1) {
             const p = particles[list[j]];
-            // Depth-cued radius: 0.82x (back) -> 1.18x (front)
-            const r = p.baseRadius * (0.82 + p.depth * 0.36);
+            // Depth-cued radius: 0.84x (back) -> 1.16x (front), times hover scale 1.0x -> 1.32x
+            const depthScale = 0.84 + p.depth * 0.32;
+            const hoverScale = 1 + p.intensity * 0.32;
+            const r = p.baseRadius * depthScale * hoverScale * p.visibility;
             ctx.moveTo(p.x + r, p.y);
             ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
           }
           ctx.fill();
         }
       }
+
+      // Minimal circular magnetic lens indicator right at cursor while hovering inside canvas
+      if (pointer.active) {
+        ctx.save();
+        ctx.strokeStyle = isDark
+          ? "rgba(52, 211, 153, 0.40)"
+          : "rgba(16, 185, 129, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2.5, 2.5]);
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 9, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = isDark
+          ? "rgba(52, 211, 153, 0.72)"
+          : "rgba(5, 150, 105, 0.65)";
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     };
 
     const drawStatic = () => {
-      const { w, h, shapeScale } = sizeRef.current;
+      const { w, h } = sizeRef.current;
       const particles = particlesRef.current;
       const targets = targetsRef.current;
       const mode = activeModeRef.current;
       const isDark = themeRef.current === "dark";
-      const zRange = 55 * shapeScale;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
 
       ctx.clearRect(0, 0, w, h);
 
       if (mode && targets) {
         const shape = targets[mode];
-        const cosY = Math.cos(0.14);
-        const sinY = Math.sin(0.14);
-        const cosX = Math.cos(0.06);
-        const sinX = Math.sin(0.06);
-        const cx = w * 0.5;
-        const cy = h * 0.5;
+        const cosY = Math.cos(0.16);
+        const sinY = Math.sin(0.16);
+        const cosX = Math.cos(0.08);
+        const sinX = Math.sin(0.08);
+        const zRange = 46;
 
         for (let i = 0; i < particles.length; i += 1) {
-          const proj = projectPoint(shape[i], cx, cy, cosY, sinY, cosX, sinX);
-          particles[i].x = proj.sx;
-          particles[i].y = proj.sy;
-          particles[i].depth = Math.max(0, Math.min(1, 0.5 - proj.z / (zRange * 2)));
+          const p = particles[i];
+          if (i < shape.length) {
+            const proj = project3D(shape[i], cx, cy, cosY, sinY, cosX, sinX);
+            p.x = proj.sx;
+            p.y = proj.sy;
+            p.depth = Math.max(0, Math.min(1, 0.5 + proj.zRot / (zRange * 2)));
+            p.visibility = 1;
+            p.intensity = 0;
+          } else {
+            p.visibility = 0;
+          }
         }
       } else {
         for (let i = 0; i < particles.length; i += 1) {
-          particles[i].depth = particles[i].idleDepth;
+          const p = particles[i];
+          p.visibility = p.isIdleVisible ? 1 : 0;
+          p.depth = p.idleDepth;
+          p.intensity = 0;
         }
-        drawLines(particles, isDark);
       }
 
-      renderParticles(particles, isDark);
+      renderFrame(particles, isDark, { x: -9999, y: -9999, active: false });
     };
 
     drawStaticRef.current = drawStatic;
@@ -693,87 +768,130 @@ export function HeroParticleField() {
       const stepScale = dt * 60;
       elapsed += dt;
 
-      const { w, h, shapeScale } = sizeRef.current;
+      const { w, h } = sizeRef.current;
       const particles = particlesRef.current;
       const targets = targetsRef.current;
       const mode = activeModeRef.current;
       const pointer = pointerRef.current;
       const isDark = themeRef.current === "dark";
-      const pad = 14;
-      const zRange = 55 * shapeScale;
+      const pad = 12;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
 
-      // Subtle pointer-linked tilt (+-8 deg = +-0.14 rad)
-      const targetTiltY = pointer.active ? pointer.nx * 0.14 : 0;
-      const targetTiltX = pointer.active ? -pointer.ny * 0.14 : 0;
-      smoothTiltY += (targetTiltY - smoothTiltY) * 0.08 * stepScale;
-      smoothTiltX += (targetTiltX - smoothTiltX) * 0.08 * stepScale;
+      // Smooth pointer-linked extra tilt (+-0.12 rad ~= +-7 deg)
+      const desiredTiltYaw = pointer.active ? pointer.nx * 0.12 : 0;
+      const desiredTiltPitch = pointer.active ? -pointer.ny * 0.12 : 0;
+      smoothTiltYaw += (desiredTiltYaw - smoothTiltYaw) * 0.07 * stepScale;
+      smoothTiltPitch += (desiredTiltPitch - smoothTiltPitch) * 0.07 * stepScale;
 
       ctx.clearRect(0, 0, w, h);
 
       if (mode && targets) {
         const shape = targets[mode];
-        const damping = Math.pow(0.855, stepScale);
-        // Restrained front-facing 2.5D harmonic sway (+-15 deg Y, +-7 deg X)
-        const angleY = Math.sin(elapsed * 0.65) * 0.26 + smoothTiltY;
-        const angleX = Math.cos(elapsed * 0.48) * 0.12 + smoothTiltX;
-        const cosY = Math.cos(angleY);
-        const sinY = Math.sin(angleY);
-        const cosX = Math.cos(angleX);
-        const sinX = Math.sin(angleX);
-        const cx = w * 0.5;
-        const cy = h * 0.5;
+        const shapeLen = shape.length;
+        const damping = Math.pow(0.82, stepScale);
+
+        // Restrained front-facing 2.5D sway (+-12 deg Y, +-6 deg X) + pointer tilt
+        const yaw = Math.sin(elapsed * 0.55) * 0.21 + smoothTiltYaw;
+        const pitch = Math.cos(elapsed * 0.42) * 0.10 + smoothTiltPitch;
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const cosX = Math.cos(pitch);
+        const sinX = Math.sin(pitch);
+        const zRange = 46;
 
         for (let i = 0; i < particles.length; i += 1) {
           const p = particles[i];
-          const proj = projectPoint(shape[i], cx, cy, cosY, sinY, cosX, sinX);
 
-          const targetDepth = Math.max(0, Math.min(1, 0.5 - proj.z / (zRange * 2)));
-          p.depth += (targetDepth - p.depth) * 0.1 * stepScale;
+          if (i >= shapeLen) {
+            p.visibility += (0 - p.visibility) * 0.14 * stepScale;
+            p.intensity *= 0.88;
+            continue;
+          }
 
-          const targetX =
-            proj.sx + Math.cos(elapsed * p.oscFreqX + p.oscPhaseX) * p.oscAmp;
-          const targetY =
-            proj.sy + Math.sin(elapsed * p.oscFreqY + p.oscPhaseY) * p.oscAmp;
+          p.visibility += (1 - p.visibility) * 0.14 * stepScale;
 
-          p.vx += (targetX - p.x) * p.stiffness * stepScale;
-          p.vy += (targetY - p.y) * p.stiffness * stepScale;
+          // Project canonical 3D point through gentle 2.5D perspective
+          const proj = project3D(shape[i], cx, cy, cosY, sinY, cosX, sinX);
+          const targetDepth = Math.max(
+            0,
+            Math.min(1, 0.5 + proj.zRot / (zRange * 2))
+          );
+          p.depth += (targetDepth - p.depth) * 0.14 * stepScale;
 
+          // Ultra-subtle 0.25px breathing shimmer preserves razor-sharp grid alignment
+          const baseX = proj.sx;
+          const baseY = proj.sy;
+          let tx = baseX + Math.cos(elapsed * p.shimmerFreq + p.shimmerPhase) * 0.25;
+          let ty = baseY + Math.sin(elapsed * p.shimmerFreq + p.shimmerPhase) * 0.25;
+          let targetIntensity = 0;
+
+          // Pointfex-style magnetic lens repulsion directly over the projected 2.5D coordinates
           if (pointer.active) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
+            const dx = baseX - pointer.x;
+            const dy = baseY - pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < REPULSE_RADIUS * REPULSE_RADIUS && d2 > 0.01) {
+
+            if (d2 < PROXIMITY_RADIUS_SQ) {
               const dist = Math.sqrt(d2);
-              const force = ((REPULSE_RADIUS - dist) / REPULSE_RADIUS) * 2.2;
-              p.vx += (dx / dist) * force * stepScale;
-              p.vy += (dy / dist) * force * stepScale;
+              if (d2 < REPULSE_RADIUS_SQ && dist > 0.01) {
+                const norm = 1 - dist / REPULSE_RADIUS;
+                const push = norm * norm * MAX_PUSH;
+                tx += (dx / dist) * push;
+                ty += (dy / dist) * push;
+                targetIntensity = Math.min(1, norm * 1.15);
+              } else {
+                const prox = 1 - dist / PROXIMITY_RADIUS;
+                targetIntensity = prox * 0.45;
+              }
             }
           }
 
+          p.vx += (tx - p.x) * p.stiffness * 2.4 * stepScale;
+          p.vy += (ty - p.y) * p.stiffness * 2.4 * stepScale;
           p.vx *= damping;
           p.vy *= damping;
           p.x += p.vx * stepScale;
           p.y += p.vy * stepScale;
+
+          const liveDisp = Math.hypot(p.x - baseX, p.y - baseY);
+          const dispIntensity = Math.min(1, liveDisp / 22);
+          const desired = Math.max(targetIntensity, dispIntensity * 0.9);
+          p.intensity += (desired - p.intensity) * 0.18 * stepScale;
         }
       } else {
-        const driftDamping = Math.pow(0.95, stepScale);
+        const driftDamping = Math.pow(0.94, stepScale);
 
         for (let i = 0; i < particles.length; i += 1) {
           const p = particles[i];
-
+          const targetVis = p.isIdleVisible ? 1 : 0;
+          p.visibility += (targetVis - p.visibility) * 0.1 * stepScale;
           p.depth += (p.idleDepth - p.depth) * 0.06 * stepScale;
+
+          if (p.visibility <= 0.02 && !p.isIdleVisible) {
+            p.intensity *= 0.9;
+            continue;
+          }
+
           p.vx += (p.baseDriftVx - p.vx) * 0.025 * stepScale;
           p.vy += (p.baseDriftVy - p.vy) * 0.025 * stepScale;
 
+          let targetIntensity = 0;
           if (pointer.active) {
             const dx = p.x - pointer.x;
             const dy = p.y - pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < REPULSE_RADIUS * REPULSE_RADIUS && d2 > 0.01) {
+            if (d2 < PROXIMITY_RADIUS_SQ) {
               const dist = Math.sqrt(d2);
-              const force = ((REPULSE_RADIUS - dist) / REPULSE_RADIUS) * 1.4;
-              p.vx += (dx / dist) * force * stepScale;
-              p.vy += (dy / dist) * force * stepScale;
+              if (d2 < REPULSE_RADIUS_SQ && dist > 0.01) {
+                const norm = 1 - dist / REPULSE_RADIUS;
+                const force = norm * norm * 1.8;
+                p.vx += (dx / dist) * force * stepScale;
+                p.vy += (dy / dist) * force * stepScale;
+                targetIntensity = Math.min(1, norm * 1.1);
+              } else {
+                targetIntensity = (1 - dist / PROXIMITY_RADIUS) * 0.4;
+              }
             }
           }
 
@@ -801,12 +919,12 @@ export function HeroParticleField() {
             p.vy = -Math.abs(p.vy);
             p.baseDriftVy = -Math.abs(p.baseDriftVy);
           }
-        }
 
-        drawLines(particles, isDark);
+          p.intensity += (targetIntensity - p.intensity) * 0.14 * stepScale;
+        }
       }
 
-      renderParticles(particles, isDark);
+      renderFrame(particles, isDark, pointer);
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -983,17 +1101,20 @@ export function HeroParticleField() {
         })}
       </div>
 
-      {/* Seamless Floating 640-Dot High-DPI 2D Canvas Rendering Crisp 2.5D Sculptures */}
+      {/* High-Density 2.5D Uniform Dot-Matrix Canvas with Magnetic Emerald Lens */}
       <div
         ref={canvasBoxRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative h-[285px] w-full cursor-crosshair select-none overflow-hidden sm:h-[320px]"
+        className={cn(
+          "relative h-[285px] w-full select-none overflow-hidden sm:h-[320px]",
+          reducedMotion ? "cursor-default" : "cursor-none"
+        )}
       >
         <canvas
           ref={canvasRef}
           className="block h-full w-full"
-          aria-label="Interactive 2.5D particle field morphing between curly brace code symbol, 3-layer neural network, and interlocking dual rings"
+          aria-label="Interactive 2.5D dot-matrix particle field morphing between curly braces code symbol, 3-layer neural network, and interlocking dual rings with gentle perspective tilt and magnetic cursor wave"
         />
       </div>
 
