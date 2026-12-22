@@ -94,83 +94,47 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Ashraf Uddin Ahmed Anas",
-      alternateName: [
-        "Ashraf Uddin Anas",
-        "Ahmed Anas",
-        "Anas Ahmed",
-        "Developer Anas",
-        "Ashraf Uddin",
-        "Anas Developer",
-      ],
-      url: SITE_URL,
-      image: `${SITE_URL}/profile.jpg`,
-      jobTitle: "Full Stack & Applied AI Engineer",
-      description:
-        "Dhaka-based Full Stack Developer and Applied AI Engineer, final-year CSE student at Southeast University, and Co-Founder of Aria and Nexus Studio.",
-      email: "mailto:anas@ahmedanas.me",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Dhaka",
-        addressCountry: "BD",
-      },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Southeast University",
-      },
-      worksFor: [
-        {
-          "@type": "Organization",
-          name: "Aria",
-          url: "https://aria-autonomous-agent-puce.vercel.app/",
-        },
-        {
-          "@type": "Organization",
-          name: "Nexus Studio",
-          url: "https://digital-agency-gamma-lac.vercel.app/",
-        },
-      ],
-      knowsAbout: [
-        "Full Stack Web Development",
-        "Applied AI Engineering",
-        "Agentic AI Workflows",
-        "Next.js",
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "Redis",
-        "Docker",
-        "Socket.io",
-        "LangChain",
-        "LangGraph",
-        "Python",
-        "Edge AI",
-        "Federated Learning",
-      ],
-      sameAs: [
-        "https://github.com/thevoid404",
-        "https://www.linkedin.com/in/ashraf-uddin-ahmed-anas",
-        "https://x.com/anas_ahmes4484",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: "Ashraf Uddin Anas (Ahmed Anas) — Portfolio",
-      alternateName: [
-        "Ahmed Anas Portfolio",
-        "Developer Anas",
-        "Anas Ahmed Portfolio",
-      ],
-      publisher: {
-        "@id": `${SITE_URL}/#person`,
-      },
-    },
+  "@type": "Person",
+  name: "Ashraf Uddin Ahmed Anas",
+  alternateName: [
+    "Ashraf Uddin Anas",
+    "Ahmed Anas",
+    "Anas Ahmed",
+    "Developer Anas",
+    "Ashraf Uddin",
+  ],
+  url: "https://ahmedanas.me",
+  email: "mailto:work@ahmedanas.me",
+  jobTitle: "Full-Stack & Applied AI Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dhaka",
+    addressCountry: "BD",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Southeast University",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: "Aria",
+    url: "https://www.ariadesk.app/",
+  },
+  knowsAbout: [
+    "Full-Stack Web Development",
+    "Applied AI Engineering",
+    "Next.js",
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "LangGraph",
+    "Agentic AI Workflows",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/ashraf-uddin-ahmed-anas/",
+    "https://github.com/thevoid404",
+    "https://contra.com/anas_ahmed_znp9glel",
+    "https://www.facebook.com/asraf.uddin.anas",
   ],
 };
 
