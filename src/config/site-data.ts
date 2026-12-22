@@ -28,6 +28,7 @@ export type Project = {
   glowColor?: string;
   featuredSpan?: "wide" | "medium" | "standard";
   previewImage?: string;
+  previewAlt?: string;
   link?: string;
   github?: string;
   kaggleUrl?: string;
@@ -130,7 +131,7 @@ export const siteConfig = {
 
   profile: {
     image: "/profile.jpg",
-    alt: "Ashraf Uddin Anas — Full Stack & Applied AI Engineer",
+    alt: "Ashraf Uddin Ahmed Anas (Ahmed Anas) — Full Stack and Applied AI Engineer in Dhaka, Bangladesh",
     tagline: "Full-Stack & Applied AI Engineer",
     bio: "Final-year CSE student building full-stack web apps and AI tools. Focused on clean code, dependable backends, and practical workflows.",
     highlights: [
@@ -347,6 +348,8 @@ export const projects: Project[] = [
     featuredSpan: "wide",
     glowColor: "rgba(139, 92, 246, 0.28)",
     previewImage: "/images/projects/aria.png",
+    previewAlt:
+      "Aria autonomous AI customer support and commerce operations platform built by Ashraf Uddin Anas",
     tags: [
       "Next.js",
       "NestJS",
@@ -382,6 +385,8 @@ export const projects: Project[] = [
     featuredSpan: "standard",
     glowColor: "rgba(20, 184, 166, 0.25)",
     previewImage: "/images/projects/audiolux.png",
+    previewAlt:
+      "AudioLux full-stack audio e-commerce web application developed by Ahmed Anas",
     tags: ["Next.js", "NestJS", "PostgreSQL", "TypeScript", "Firebase"],
     metrics: [
       { label: "Browsing Flow", value: "Sub-second UX" },
@@ -407,6 +412,8 @@ export const projects: Project[] = [
     featuredSpan: "standard",
     glowColor: "rgba(245, 158, 11, 0.22)",
     previewImage: "/images/projects/creators-vault.png",
+    previewAlt:
+      "Creators Vault digital asset management workspace built by Developer Anas",
     tags: ["Next.js", "NestJS", "PostgreSQL"],
     metrics: [
       { label: "Search Engine", value: "Semantic Search" },
@@ -432,6 +439,8 @@ export const projects: Project[] = [
     featuredSpan: "medium",
     glowColor: "rgba(52, 211, 153, 0.25)",
     previewImage: "/images/projects/nexus-studio.png",
+    previewAlt:
+      "Nexus Studio digital product and web engineering agency website by Ashraf Uddin Anas",
     tags: ["Next.js", "Tailwind CSS", "GSAP", "React"],
     metrics: [
       { label: "Motion Engine", value: "GSAP" },

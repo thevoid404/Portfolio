@@ -53,7 +53,7 @@ function ProjectShowcaseStage({
         {project.previewImage && !imgError ? (
           <Image
             src={project.previewImage}
-            alt={`${project.title} preview`}
+            alt={project.previewAlt ?? `${project.title} preview`}
             fill
             className={cn(
               "project-parallax-img h-full w-full scale-110 object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.13]",
