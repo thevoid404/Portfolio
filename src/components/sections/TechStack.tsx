@@ -12,22 +12,40 @@ import { TechIcon } from "@/components/icons/TechIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 
-const buildCapabilities = [
+type ServiceCard = {
+  title: string;
+  techLine: string;
+  description: string;
+};
+
+const coreServices: ServiceCard[] = [
   {
-    title: "Web apps with Next.js, NestJS & PostgreSQL",
-    desc: "Production web applications built with TypeScript, modular backend services, and clean database schemas.",
+    title: "Full-Stack Web & SaaS Development",
+    techLine:
+      "Basic to advanced web applications built with Next.js, React, NestJS & PostgreSQL",
+    description:
+      "Crafting end-to-end web apps, responsive platforms, and custom SaaS products from initial MVP to production-scale architectures with secure APIs and clean databases.",
   },
   {
-    title: "AI agent workflows with LangGraph & validation",
-    desc: "Reliable agent systems with structured tool calling, clear multi step workflows, and execution tracing.",
+    title: "AI Agents & Intelligent Workflows",
+    techLine:
+      "Autonomous agent systems and RAG pipelines using LangGraph, Python & LangChain",
+    description:
+      "Building multi-agent workflows, structured tool-calling systems, and conversational AI integrations that automate complex reasoning, decision-making, and data processing.",
   },
   {
-    title: "Live backends using Socket.io, Redis & Docker",
-    desc: "Event driven services with fast caching, containerized setups, and steady APIs.",
+    title: "Backend Systems & Workflow Automation",
+    techLine:
+      "High-performance services powered by Node.js, Socket.io, Redis & Docker",
+    description:
+      "Developing real-time event-driven backends, fast caching layers, webhook handlers, and background job pipelines to automate business operations and keep data synced smoothly.",
   },
   {
-    title: "Clean, responsive interfaces with smooth motion",
-    desc: "Accessible web interfaces built with Tailwind CSS and lightweight GSAP interactions.",
+    title: "Deployment, Hosting & DevOps Solutions",
+    techLine:
+      "Domain configuration, VPS management, Docker containerization & SSL",
+    description:
+      "Setting up production environments, cloud/VPS hosting, automated CI/CD deployments, and domain mapping so your application remains fast, secure, and always online.",
   },
 ];
 
@@ -68,7 +86,7 @@ export function TechStack() {
         <SectionHeading
           label="CAPABILITIES"
           title="Tech Stack & What I Build"
-          description="Tools I work with day to day and the systems I focus on shipping."
+          description="Tools I work with day to day and the services I deliver."
         />
 
         <div className="plane-perspective space-y-5">
@@ -96,31 +114,39 @@ export function TechStack() {
             </div>
           </div>
 
-          {/* What I Build Block */}
+          {/* What I Build / Core Services Block */}
           <div className="plane-card bento-card rounded-2xl p-6 sm:p-8">
-            <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
-              What I build
-            </h3>
+            <div className="mb-5">
+              <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
+                What I Build
+              </h3>
+              <p className="mt-1 text-sm text-[#4A5D54]">
+                Practical services from product architecture to live deployment.
+              </p>
+            </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {buildCapabilities.map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-5"
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {coreServices.map((service) => (
+                <article
+                  key={service.title}
+                  className="flex items-start gap-3.5 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-5 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-6"
                 >
                   <span
                     className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#065F46]"
                     aria-hidden="true"
                   />
                   <div>
-                    <h4 className="text-sm font-semibold text-[#091510]">
-                      {item.title}
+                    <h4 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#091510]">
+                      {service.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54]">
-                      {item.desc}
+                    <p className="mt-1 text-[13px] font-medium leading-snug text-[#065F46]">
+                      {service.techLine}
+                    </p>
+                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#4A5D54]">
+                      {service.description}
                     </p>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
