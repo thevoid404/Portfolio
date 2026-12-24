@@ -336,46 +336,6 @@ export function Interests() {
             </article>
           ))}
         </div>
-
-        {/* Tier 2: Active Engineering Craft */}
-        <div className="mt-8">
-          <div className="mb-4 flex items-center gap-2">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#065F46]"
-              aria-hidden="true"
-            />
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#065F46]">
-              Active Engineering Craft
-            </h3>
-          </div>
-
-          <div className="plane-perspective grid grid-cols-1 gap-5 md:grid-cols-3">
-            {interests.crafts.map((craft) => (
-              <article
-                key={craft.id}
-                className="research-card plane-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-5 ring-1 ring-inset ring-transparent transition-[border-color,box-shadow] duration-300 hover:border-[#065F46]/45 data-[spotlight=active]:border-[#065F46]/70 data-[spotlight=active]:ring-[#065F46]/25 data-[spotlight=active]:shadow-[0_10px_28px_-12px_rgba(5,46,36,0.12)]"
-              >
-                <div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#065F46]">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-[#065F46]"
-                      aria-hidden="true"
-                    />
-                    <span>{craft.status}</span>
-                  </div>
-
-                  <h4 className="mt-2.5 text-base font-semibold tracking-tight text-[#091510] transition-colors group-hover:text-[#065F46]">
-                    {craft.title}
-                  </h4>
-
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D54]">
-                    {craft.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

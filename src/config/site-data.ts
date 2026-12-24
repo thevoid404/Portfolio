@@ -65,13 +65,6 @@ export type ResearchFrontier = {
   motif: "chip" | "constellation" | "quantum" | "embedded";
 };
 
-export type EngineeringCraft = {
-  id: string;
-  title: string;
-  status: "Active Practice";
-  description: string;
-};
-
 export type InterestItem = {
   id: string;
   title: string;
@@ -244,8 +237,7 @@ export const siteConfig = {
 
   interests: {
     headline: "Technical Curiosities & Research",
-    description:
-      "Topics I’m actively studying and areas I enjoy building in.",
+    description: "Topics I am actively studying and exploring.",
     frontiers: [
       {
         id: "edge-ai",
@@ -278,29 +270,6 @@ export const siteConfig = {
         motif: "embedded",
       },
     ] as ResearchFrontier[],
-    crafts: [
-      {
-        id: "agentic-ai",
-        title: "Agentic AI & LLM Orchestration",
-        status: "Active Practice",
-        description:
-          "LangChain, LangGraph, and reliable tool calling workflows built for daily operations.",
-      },
-      {
-        id: "real-time-systems",
-        title: "Real Time Backend Systems",
-        status: "Active Practice",
-        description:
-          "Event driven backends built with NestJS, Socket.io, Redis, Docker, and PostgreSQL.",
-      },
-      {
-        id: "interactive-web",
-        title: "Interactive Web Engineering",
-        status: "Active Practice",
-        description:
-          "Clean, responsive interfaces built with Next.js, TypeScript, and smooth GSAP interactions.",
-      },
-    ] as EngineeringCraft[],
   },
 
   nav: [

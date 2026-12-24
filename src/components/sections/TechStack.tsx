@@ -14,38 +14,29 @@ import { SectionDivider } from "@/components/ui/SectionDivider";
 
 type ServiceCard = {
   title: string;
-  techLine: string;
   description: string;
 };
 
 const coreServices: ServiceCard[] = [
   {
-    title: "Full-Stack Web & SaaS Development",
-    techLine:
-      "Basic to advanced web applications built with Next.js, React, NestJS & PostgreSQL",
+    title: "Full Stack Web & SaaS Development",
     description:
-      "Crafting end-to-end web apps, responsive platforms, and custom SaaS products from initial MVP to production-scale architectures with secure APIs and clean databases.",
+      "Basic sites to full SaaS platforms, built with Next.js, React, NestJS, and PostgreSQL.",
   },
   {
-    title: "AI Agents & Intelligent Workflows",
-    techLine:
-      "Autonomous agent systems and RAG pipelines using LangGraph, Python & LangChain",
+    title: "AI Agents & Workflow Automation",
     description:
-      "Building multi-agent workflows, structured tool-calling systems, and conversational AI integrations that automate complex reasoning, decision-making, and data processing.",
+      "Autonomous agents, RAG pipelines, and business automations using LangGraph, LangChain, and Python.",
   },
   {
-    title: "Backend Systems & Workflow Automation",
-    techLine:
-      "High-performance services powered by Node.js, Socket.io, Redis & Docker",
+    title: "Real Time Backends & APIs",
     description:
-      "Developing real-time event-driven backends, fast caching layers, webhook handlers, and background job pipelines to automate business operations and keep data synced smoothly.",
+      "Scalable APIs, live data sync, and background systems powered by Node.js, Socket.io, Redis, and Docker.",
   },
   {
-    title: "Deployment, Hosting & DevOps Solutions",
-    techLine:
-      "Domain configuration, VPS management, Docker containerization & SSL",
+    title: "Domain, Hosting & Deployment",
     description:
-      "Setting up production environments, cloud/VPS hosting, automated CI/CD deployments, and domain mapping so your application remains fast, secure, and always online.",
+      "Server setup, custom domains, SSL, and containerized deployments across VPS and cloud platforms.",
   },
 ];
 
@@ -79,32 +70,19 @@ export function TechStack() {
       id="stack"
       ref={sectionRef}
       className="relative z-10 py-14 sm:py-16 lg:py-20"
-      aria-labelledby="stack-heading"
+      aria-label="Capabilities and Tech Stack"
     >
       <SectionDivider />
       <div className="section-padding section-container">
         <SectionHeading
           label="CAPABILITIES"
-          title="Tech Stack & What I Build"
-          description="Tools I work with day to day and the services I deliver."
+          title="Tech Stack"
+          description="Tools I work with day to day."
         />
 
         <div className="plane-perspective space-y-5">
-          {/* Tech Stack Block */}
+          {/* Tech Stack Icon Grid */}
           <div className="plane-card bento-card rounded-2xl p-6 sm:p-8">
-            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3
-                  id="stack-heading"
-                  className="text-lg font-semibold tracking-tight text-[#091510]"
-                >
-                  Tech Stack
-                </h3>
-                <p className="mt-1 text-sm text-[#4A5D54]">
-                  Tools I work with day to day.
-                </p>
-              </div>
-            </div>
             <div className="tech-grid grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {techSkills.map((skill) => (
                 <div key={skill.id}>
@@ -114,35 +92,27 @@ export function TechStack() {
             </div>
           </div>
 
-          {/* What I Build / Core Services Block */}
+          {/* What I Build Block */}
           <div className="plane-card bento-card rounded-2xl p-6 sm:p-8">
-            <div className="mb-5">
-              <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
-                What I Build
-              </h3>
-              <p className="mt-1 text-sm text-[#4A5D54]">
-                Practical services from product architecture to live deployment.
-              </p>
-            </div>
+            <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
+              What I build
+            </h3>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {coreServices.map((service) => (
                 <article
                   key={service.title}
-                  className="flex items-start gap-3.5 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-5 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-6"
+                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-5"
                 >
                   <span
                     className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#065F46]"
                     aria-hidden="true"
                   />
                   <div>
-                    <h4 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#091510]">
+                    <h4 className="text-sm font-semibold text-[#091510]">
                       {service.title}
                     </h4>
-                    <p className="mt-1 text-[13px] font-medium leading-snug text-[#065F46]">
-                      {service.techLine}
-                    </p>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#4A5D54]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54]">
                       {service.description}
                     </p>
                   </div>
