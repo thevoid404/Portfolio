@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
 import {
   animateSectionDivider,
   animateHeadingCurtain,
   animatePlaneSettle,
 } from "@/lib/scroll-choreography";
-import { siteConfig, techSkills } from "@/config/site-data";
-import { TechIcon } from "@/components/icons/TechIcons";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { siteConfig } from "@/config/site-data";
 import { SectionDivider } from "@/components/ui/SectionDivider";
+
+const offScreenTags = ["DIY & Making", "Photography", "Cinema & Series"];
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -45,156 +46,81 @@ export function About() {
       aria-labelledby="about-heading"
     >
       <SectionDivider />
-      <div className="section-padding section-container">
-        <SectionHeading
-          label="ABOUT"
-          title={siteConfig.about.headline}
-          titleClassName="text-2xl sm:text-3xl lg:text-4xl max-w-2xl leading-tight"
-        />
+      <div className="section-padding section-container plane-perspective">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Frameless Subtle 1px Portrait */}
+          <div className="plane-card flex justify-center lg:col-span-5 lg:justify-start">
+            <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#091510]/[0.09] bg-[#ECF2EF] shadow-[0_14px_34px_-14px_rgba(5,46,36,0.16)]">
+              <Image
+                src={siteConfig.profile.image}
+                alt={siteConfig.profile.alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 360px, 360px"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
 
-        <div className="plane-perspective grid grid-cols-1 gap-5 md:grid-cols-12">
-          {/* Story Card: Background */}
-          <article className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-7">
-            <h3
+          {/* Right Column: Personal Story, Off Screen & Currently */}
+          <div className="section-heading-reveal lg:col-span-7">
+            <p className="section-heading-curtain font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#065F46]">
+              ABOUT
+            </p>
+            <h2
               id="about-heading"
-              className="mb-5 text-lg font-semibold text-[#091510]"
+              className="section-heading-curtain mt-3 text-2xl font-semibold tracking-[-0.025em] text-[#091510] sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15]"
             >
-              Background
-            </h3>
-            <div className="space-y-4 text-sm leading-relaxed text-[#4A5D54] sm:text-base">
+              {siteConfig.about.headline}
+            </h2>
+
+            <div className="mt-5 space-y-4 text-[15px] leading-[1.72] text-[#4A5D54] sm:text-[16px]">
               {siteConfig.about.story.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
-          </article>
 
-          {/* Right Card: Metadata, Beyond the Screen & Currently */}
-          <div className="plane-card bento-card col-span-1 flex flex-col justify-between rounded-2xl p-6 sm:p-8 md:col-span-5">
-            <div className="grid grid-cols-2 gap-4 border-b border-[#DCE7E1] pb-5">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
-                  Based in
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base">
-                  {siteConfig.location}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
-                  Languages
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base">
-                  {siteConfig.about.languages}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-3 py-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
-                Beyond the screen
+            {/* Effortless Off Screen Strip */}
+            <div className="mt-6 border-t border-[#DCE7E1] pt-5">
+              <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5D7369]">
+                Off screen
               </p>
-              <div className="space-y-2.5">
-                {siteConfig.about.beyondScreen.map((item) => (
-                  <div key={item.title}>
-                    <span className="block text-sm font-semibold text-[#091510]">
-                      {item.title}
+
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-[#1D352B]">
+                  {offScreenTags.map((tag, idx) => (
+                    <span key={tag} className="inline-flex items-center gap-2">
+                      {idx > 0 && (
+                        <span className="text-[#9EB5AA]" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                      <span>{tag}</span>
                     </span>
-                    {"hasCrownIcon" in item && item.hasCrownIcon ? (
-                      <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[#4A5D54]">
-                        <span>{item.description}</span>
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          className="h-[15px] w-[15px] shrink-0 text-[#065F46] opacity-85"
-                          aria-hidden="true"
-                        >
-                          <path d="M6.5 20.5C2.2 15.5 2.2 7.5 7.2 2.2C5.0 7.8 5.4 13.8 9.2 17.8Q12 18.8 14.8 17.8C18.6 13.8 19.0 7.8 16.8 2.2C21.8 7.5 21.8 15.5 17.5 20.5Q12 19.2 6.5 20.5Z" />
-                        </svg>
-                      </p>
-                    ) : (
-                      <p className="text-xs text-[#4A5D54]">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+                  ))}
+                </div>
 
-            <div className="mt-auto border-t border-[#DCE7E1] pt-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
-                Currently
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D54]">
-                {siteConfig.about.currently}
-              </p>
-            </div>
-          </div>
-
-          {/* Tech Stack Block */}
-          <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
-            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
-                  Tech Stack
-                </h3>
-                <p className="mt-1 text-sm text-[#4A5D54]">
-                  Tools I work with day to day.
+                <p className="inline-flex items-center gap-1.5 text-[13px] italic text-[#4A5D54]">
+                  <span>For glorious purpose.</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-[15px] w-[15px] shrink-0 text-[#065F46] opacity-85"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.5 20.5C2.2 15.5 2.2 7.5 7.2 2.2C5.0 7.8 5.4 13.8 9.2 17.8Q12 18.8 14.8 17.8C18.6 13.8 19.0 7.8 16.8 2.2C21.8 7.5 21.8 15.5 17.5 20.5Q12 19.2 6.5 20.5Z" />
+                  </svg>
                 </p>
               </div>
-            </div>
-            <div className="tech-grid grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {techSkills.map((skill) => (
-                <div key={skill.id}>
-                  <TechIcon skill={skill} />
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* What I Build Block */}
-          <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
-            <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
-              What I build
-            </h3>
-
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {[
-                {
-                  title: "Web apps with Next.js, NestJS & PostgreSQL",
-                  desc: "Production web applications built with TypeScript, modular backend services, and clean database schemas.",
-                },
-                {
-                  title: "AI agent workflows with LangGraph & validation",
-                  desc: "Reliable agent systems with structured tool calling, clear multi step workflows, and execution tracing.",
-                },
-                {
-                  title: "Live backends using Socket.io, Redis & Docker",
-                  desc: "Event driven services with fast caching, containerized setups, and steady APIs.",
-                },
-                {
-                  title: "Clean, responsive interfaces with smooth motion",
-                  desc: "Accessible web interfaces built with Tailwind CSS and lightweight GSAP interactions.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-5"
-                >
-                  <span
-                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#065F46]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h4 className="text-sm font-semibold text-[#091510]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54]">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
+              <div className="mt-5 flex flex-col gap-1 border-t border-[#DCE7E1] pt-4 sm:flex-row sm:items-baseline sm:gap-3">
+                <span className="shrink-0 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#065F46]">
+                  Currently
+                </span>
+                <p className="text-xs leading-relaxed text-[#4A5D54] sm:text-[13px]">
+                  {siteConfig.about.currently}
+                </p>
+              </div>
             </div>
           </div>
         </div>

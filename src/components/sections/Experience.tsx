@@ -159,7 +159,7 @@ export function Experience() {
           {/* Vertical Progress Rail */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-[#DCE7E1] md:left-[23%]"
+            className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-[#DCE7E1] md:left-[194px]"
           >
             <div className="experience-progress-beam h-full w-full origin-top bg-[#065F46]" />
           </div>
@@ -171,10 +171,10 @@ export function Experience() {
             {experienceItems.map((item) => (
               <div
                 key={item.id}
-                className="plane-perspective grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
+                className="plane-perspective grid grid-cols-1 gap-4 py-8 md:grid-cols-[180px_1fr] md:gap-7"
               >
                 {/* Left Column: Monospace Year / Period & Badge */}
-                <div className="flex flex-wrap items-center gap-2.5 md:col-span-3 md:flex-col md:items-start md:gap-2.5 md:pt-1 md:pr-6">
+                <div className="flex flex-wrap items-center gap-2.5 md:flex-col md:items-start md:gap-2.5 md:pt-1">
                   <span className="font-mono text-xs font-medium tracking-wide text-[#091510] sm:text-sm">
                     {item.period}
                   </span>
@@ -198,15 +198,14 @@ export function Experience() {
                 </div>
 
                 {/* Right Column: Spotlight-Aware Role Card */}
-                <article className="experience-card plane-card group relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-300 hover:border-[#065F46]/45 data-[spotlight=active]:border-[#065F46] sm:p-7 md:col-span-9">
-                  {/* Left Bidirectional Spotlight Accent Bar */}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "pointer-events-none absolute top-4 bottom-4 left-0 w-[2px] origin-center scale-y-0 opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100",
-                      item.isCompetition ? "bg-[#925E18]" : "bg-[#065F46]"
-                    )}
-                  />
+                <article
+                  className={cn(
+                    "experience-card plane-card group relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-6 ring-1 ring-inset ring-transparent transition-[border-color,box-shadow] duration-300 sm:p-7",
+                    item.isCompetition
+                      ? "hover:border-[#925E18]/45 data-[spotlight=active]:border-[#925E18]/65 data-[spotlight=active]:ring-[#925E18]/25 data-[spotlight=active]:shadow-[0_10px_28px_-12px_rgba(146,94,24,0.12)]"
+                      : "hover:border-[#065F46]/45 data-[spotlight=active]:border-[#065F46]/70 data-[spotlight=active]:ring-[#065F46]/25 data-[spotlight=active]:shadow-[0_10px_28px_-12px_rgba(5,46,36,0.12)]"
+                  )}
+                >
 
                   <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DCE7E1] pb-4">
                     <div>

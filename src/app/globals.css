@@ -168,8 +168,178 @@ body {
   outline-offset: 3px;
 }
 
+/* =============================================================================
+ * GPU-LIGHTWEIGHT RESEARCH CARD SVG ANIMATIONS
+ * ============================================================================= */
+.svg-chip-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chipCoreBreathe 3.2s ease-in-out infinite;
+}
+
+.svg-chip-signal {
+  stroke-dasharray: 4 14;
+  animation: chipSignalFlow 2.6s linear infinite;
+}
+
+.svg-chip-signal-alt {
+  stroke-dasharray: 4 14;
+  animation: chipSignalFlow 3.1s linear infinite reverse;
+}
+
+.svg-chip-signal-slow {
+  stroke-dasharray: 3.5 14.5;
+  animation: chipSignalFlow 3.6s linear infinite;
+}
+
+.svg-orbit-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSlowSpin 38s linear infinite;
+}
+
+.svg-data-flow {
+  stroke-dasharray: 5 18;
+  animation: federatedDataFlow 2.8s linear infinite;
+}
+
+.svg-data-flow-alt {
+  stroke-dasharray: 5 18;
+  animation: federatedDataFlow 3.2s linear infinite reverse;
+}
+
+.svg-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeSoftPulse 2.8s ease-in-out infinite;
+}
+
+.svg-node-pulse-delay-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeSoftPulse 2.8s ease-in-out 0.9s infinite;
+}
+
+.svg-node-pulse-delay-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeSoftPulse 2.8s ease-in-out 1.8s infinite;
+}
+
+.svg-arm-sweep {
+  transform-origin: 27px 40px;
+  animation: armGentleSweep 5.2s ease-in-out infinite;
+}
+
+.svg-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sensorRadarPulse 2.8s ease-out infinite;
+}
+
+.svg-radar-ring-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sensorRadarPulse 2.8s ease-out 1.4s infinite;
+}
+
+@keyframes chipCoreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes chipSignalFlow {
+  0% {
+    stroke-dashoffset: 18;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes orbitSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes federatedDataFlow {
+  0% {
+    stroke-dashoffset: 23;
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes nodeSoftPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes armGentleSweep {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes sensorRadarPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .preloader-content {
+  .preloader-content,
+  .svg-chip-core,
+  .svg-chip-signal,
+  .svg-chip-signal-alt,
+  .svg-chip-signal-slow,
+  .svg-orbit-spin,
+  .svg-data-flow,
+  .svg-data-flow-alt,
+  .svg-node-pulse,
+  .svg-node-pulse-delay-1,
+  .svg-node-pulse-delay-2,
+  .svg-arm-sweep,
+  .svg-radar-ring,
+  .svg-radar-ring-delay {
     animation: none !important;
   }
 

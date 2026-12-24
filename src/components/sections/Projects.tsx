@@ -7,50 +7,62 @@ import {
   animateSectionDivider,
   animateHeadingCurtain,
   animatePlaneSettle,
-  animateImageParallax,
 } from "@/lib/scroll-choreography";
 import { projects, type Project } from "@/config/site-data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { ProjectModal } from "@/components/ui/ProjectModal";
+import { cn } from "@/lib/utils";
 
 type ProjectMeta = {
   roleLabel: string;
+  frameBg: string;
 };
 
 const projectMeta: Record<string, ProjectMeta> = {
   aria: {
     roleLabel: "Full Stack · AI & Commerce Ops",
+    frameBg: "bg-[#F8FCFA]",
   },
   audiolux: {
     roleLabel: "Full Stack · Audio Commerce",
+    frameBg: "bg-[#0B0C0E]",
   },
   "nexus-studio": {
     roleLabel: "Applied AI · Software Studio",
+    frameBg: "bg-[#0D1A1C]",
   },
   "creators-vault": {
     roleLabel: "Creator · Asset Workspace",
+    frameBg: "bg-[#0C0D16]",
   },
 };
 
 function ProjectShowcaseStage({
   project,
+  meta,
   isFlagship = false,
 }: {
   project: Project;
+  meta: ProjectMeta;
   isFlagship?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="relative flex items-center justify-center overflow-hidden bg-[#ECF5F0] p-2.5 sm:p-3">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#DCE7E1] bg-white transition-colors duration-200 group-hover:border-[#065F46]/45">
+    <div className="relative flex h-full items-center justify-center overflow-hidden bg-[#ECF5F0] p-2.5 sm:p-3">
+      <div
+        className={cn(
+          "relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#DCE7E1] shadow-[0_4px_16px_-6px_rgba(5,46,36,0.14)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#065F46]/45 group-hover:shadow-[0_10px_24px_-8px_rgba(5,46,36,0.22)]",
+          meta.frameBg
+        )}
+      >
         {project.previewImage && !imgError ? (
           <Image
             src={project.previewImage}
             alt={project.previewAlt ?? `${project.title} preview`}
             fill
-            className="project-parallax-img h-full w-full scale-110 object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.13]"
+            className="h-full w-full object-contain object-center transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.015]"
             onError={() => setImgError(true)}
             sizes={
               isFlagship
@@ -87,9 +99,6 @@ export function Projects() {
         animateHeadingCurtain(section);
         animatePlaneSettle(
           Array.from(section.querySelectorAll(".plane-card"))
-        );
-        animateImageParallax(
-          Array.from(section.querySelectorAll(".project-parallax-img"))
         );
       });
     }, section);
@@ -132,7 +141,11 @@ export function Projects() {
                   className="block border-b border-[#DCE7E1] lg:col-span-7 lg:border-r lg:border-b-0"
                   aria-label={`Visit ${flagship.title} live site`}
                 >
-                  <ProjectShowcaseStage project={flagship} isFlagship />
+                  <ProjectShowcaseStage
+                    project={flagship}
+                    meta={flagshipMeta}
+                    isFlagship
+                  />
                 </a>
 
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
@@ -244,7 +257,7 @@ export function Projects() {
                   className="block border-b border-[#DCE7E1]"
                   aria-label={`Open ${project.title}`}
                 >
-                  <ProjectShowcaseStage project={project} />
+                  <ProjectShowcaseStage project={project} meta={meta} />
                 </a>
 
                 <div className="flex flex-1 flex-col justify-between p-6">

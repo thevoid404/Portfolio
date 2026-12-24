@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
 import { siteConfig } from "@/config/site-data";
 import { scrollToSection } from "@/lib/scroll";
+import { HeroParticleField } from "@/components/ui/HeroParticleField";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,7 +43,7 @@ export function Hero() {
       aria-label="Introduction"
     >
       <div className="section-padding section-container my-auto max-w-7xl pt-4 sm:pt-6 lg:pt-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Grounded Engineering Identity */}
           <div className="lg:col-span-7">
             <h1 className="hero-enter text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-[#091510] sm:text-[3.35rem] lg:text-[3.65rem] xl:text-[4.35rem]">
@@ -65,7 +65,7 @@ export function Hero() {
                 href={siteConfig.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
+                className="group inline-flex h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE7E1] bg-white px-3.5 text-[13.5px] font-medium text-[#354B41] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]"
               >
                 <svg
                   className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
@@ -87,7 +87,7 @@ export function Hero() {
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
+                className="group inline-flex h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE7E1] bg-white px-3.5 text-[13.5px] font-medium text-[#354B41] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]"
               >
                 <svg
                   className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
@@ -103,7 +103,7 @@ export function Hero() {
               {/* Email */}
               <a
                 href={`mailto:${siteConfig.emails.primary}`}
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
+                className="group inline-flex h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE7E1] bg-white px-3.5 text-[13.5px] font-medium text-[#354B41] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]"
               >
                 <svg
                   className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
@@ -125,7 +125,7 @@ export function Hero() {
               <a
                 href={siteConfig.resume.file}
                 download
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
+                className="group inline-flex h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE7E1] bg-white px-3.5 text-[13.5px] font-medium text-[#354B41] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]"
               >
                 <svg
                   className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
@@ -144,11 +144,11 @@ export function Hero() {
             </div>
 
             {/* Row 2: Primary CTA Anchored Below */}
-            <div className="hero-enter mt-6 sm:mt-7">
+            <div className="hero-enter mt-3.5">
               <button
                 type="button"
                 onClick={() => scrollToSection("#work")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-6 py-3 text-[14.5px] font-medium text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors duration-200 hover:bg-[#084234]"
+                className="inline-flex h-[42px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-[#0A4536] bg-[#052E24] px-5 text-[14px] font-medium text-white shadow-[0_6px_16px_-4px_rgba(5,46,36,0.22)] transition-colors duration-200 hover:bg-[#084234]"
               >
                 <span>View Selected Work</span>
                 <span aria-hidden="true">↓</span>
@@ -156,20 +156,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Gallery Paper Mat Portrait */}
-          <div className="hero-enter flex items-center justify-center lg:col-span-5 lg:justify-end">
-            <div className="w-full max-w-[345px] rounded-2xl border border-[#DCE7E1] bg-white p-2.5 shadow-[0_18px_42px_-16px_rgba(5,46,36,0.14)] xl:max-w-[375px]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#ECF2EF]">
-                <Image
-                  src={siteConfig.profile.image}
-                  alt={siteConfig.profile.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 345px, 375px"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
+          {/* Right Column: Seamless Interactive 2.5D Particle Morph Field */}
+          <div className="hero-enter lg:col-span-5 lg:mt-6 lg:pl-4 xl:mt-8 xl:pl-8">
+            <HeroParticleField />
           </div>
         </div>
       </div>
@@ -179,7 +168,7 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE7E1] pt-4">
           <button
             type="button"
-            onClick={() => scrollToSection("#work")}
+            onClick={() => scrollToSection("#about")}
             className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-[#5D7369] transition-colors hover:text-[#065F46]"
           >
             <span>Scroll to explore</span>

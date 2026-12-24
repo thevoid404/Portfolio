@@ -28,25 +28,46 @@ export function Header() {
 
     const handleScrollSpy = () => {
       const scrollY = window.scrollY;
+      const viewportH = window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
+
+      if (scrollY < 160) {
+        setActiveSection("");
+        return;
+      }
+
+      // Highlight Contact cleanly when reaching the bottom of the page
+      if (scrollY + viewportH >= docH - 48) {
+        setActiveSection("#contact");
+        return;
+      }
+
+      const probeY = scrollY + Math.min(240, viewportH * 0.34);
+
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop - 140;
-          const height = el.offsetHeight;
-          if (scrollY >= top && scrollY < top + height) {
-            setActiveSection(`#${id}`);
-            return;
-          }
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const top = rect.top + scrollY;
+        const bottom = top + el.offsetHeight;
+        if (probeY >= top - 40 && probeY < bottom - 40) {
+          setActiveSection(`#${id}`);
+          return;
         }
       }
-      if (scrollY < 200) {
-        setActiveSection("");
-      }
+
+      // Clear active pill when passing through untabbed sections
+      // (Tech Stack, Education, Research) so Experience is never falsely highlighted
+      setActiveSection("");
     };
 
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    window.addEventListener("resize", handleScrollSpy, { passive: true });
     handleScrollSpy();
-    return () => window.removeEventListener("scroll", handleScrollSpy);
+    return () => {
+      window.removeEventListener("scroll", handleScrollSpy);
+      window.removeEventListener("resize", handleScrollSpy);
+    };
   }, []);
 
   useEffect(() => {
