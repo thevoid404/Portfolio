@@ -21,22 +21,22 @@ export function ProfileImage({ className, priority = false }: ProfileImageProps)
 
   return (
     <div
-      className={`profile-photo-frame relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-1.5 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] ${className ?? ""}`}
+      className={`profile-photo-frame relative overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-2.5 shadow-[0_18px_42px_-16px_rgba(5,46,36,0.14)] ${className ?? ""}`}
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F1F6F3] dark:bg-[#050807]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#ECF2EF]">
         {!hasError ? (
           <Image
             src={siteConfig.profile.image}
             alt={siteConfig.profile.alt}
             fill
             priority={priority}
-            className="profile-parallax-img scale-110 object-cover object-center transition-transform duration-500 will-change-transform"
+            className="profile-parallax-img scale-110 object-cover object-top transition-transform duration-500 will-change-transform"
             sizes="(max-width: 768px) 100vw, 420px"
             onError={() => setHasError(true)}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-[#F1F6F3] dark:bg-[#0C1310]">
-            <span className="text-5xl font-semibold tracking-tight text-[#065F46] sm:text-6xl dark:text-[#34D399]">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-[#ECF2EF]">
+            <span className="text-5xl font-semibold tracking-tight text-[#065F46] sm:text-6xl">
               {initials}
             </span>
           </div>

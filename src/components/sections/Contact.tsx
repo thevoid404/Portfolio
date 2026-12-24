@@ -116,12 +116,12 @@ export function Contact() {
     >
       <SectionDivider />
       <div className="section-padding section-container plane-perspective">
-        {/* True Light & Dark Mode Parity Contact Card */}
-        <div className="plane-card relative overflow-hidden rounded-2xl border border-[#0A3D2E]/25 bg-white p-7 text-[#091510] shadow-[0_14px_40px_-14px_rgba(5,46,36,0.10)] sm:p-10 lg:p-14 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:text-[#ECF5F0] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)]">
+        {/* Crisp White Deep-Forest-Framed Contact Card */}
+        <div className="plane-card relative overflow-hidden rounded-2xl border border-[#0A3D2E]/25 bg-white p-7 text-[#091510] shadow-[0_14px_40px_-14px_rgba(5,46,36,0.10)] sm:p-10 lg:p-14">
           {/* Subtle Top Hairline Highlight */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-10 left-10 h-px bg-gradient-to-r from-transparent via-[#065F46]/25 to-transparent dark:via-[#34D399]/35"
+            className="pointer-events-none absolute top-0 right-10 left-10 h-px bg-gradient-to-r from-transparent via-[#065F46]/25 to-transparent"
           />
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -129,8 +129,8 @@ export function Contact() {
             <div className="lg:col-span-6">
               <SectionHeading
                 label="CONTACT"
-                title="Let's build something exceptional"
-                description="Have an ambitious product, engineering role, or selective build in mind? Let's connect."
+                title="Get in touch"
+                description="Open to software engineering roles, internships, and select project builds. Send an email directly or use the form."
                 className="mb-8"
               />
 
@@ -139,7 +139,7 @@ export function Contact() {
                   href={`mailto:${siteConfig.emails.work}`}
                   className="group flex items-center gap-4"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DCE7E1] bg-[#F4F8F6] text-[#065F46] transition-colors group-hover:border-[#065F46] dark:border-[#294338] dark:bg-[#16241E] dark:text-[#34D399] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)] dark:group-hover:border-[#34D399]/45 dark:group-hover:bg-[#1B2D25]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DCE7E1] bg-[#F2F7F4] text-[#065F46] transition-colors group-hover:border-[#065F46] group-hover:bg-[#ECF5F0]">
                     <svg
                       width="18"
                       height="18"
@@ -154,17 +154,17 @@ export function Contact() {
                     </svg>
                   </span>
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
                       Work &amp; Inquiries
                     </p>
-                    <p className="text-base font-medium text-[#091510] transition-colors group-hover:text-[#065F46] sm:text-lg dark:text-[#ECF5F0] dark:group-hover:text-[#34D399]">
+                    <p className="text-base font-medium text-[#091510] transition-colors group-hover:text-[#065F46] sm:text-lg">
                       {siteConfig.emails.work}
                     </p>
                   </div>
                 </a>
 
                 <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DCE7E1] bg-[#F4F8F6] text-[#065F46] dark:border-[#294338] dark:bg-[#16241E] dark:text-[#34D399] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DCE7E1] bg-[#F2F7F4] text-[#065F46]">
                     <svg
                       width="18"
                       height="18"
@@ -179,10 +179,10 @@ export function Contact() {
                     </svg>
                   </span>
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
                       Location
                     </p>
-                    <p className="text-base font-medium text-[#091510] sm:text-lg dark:text-[#ECF5F0]">
+                    <p className="text-base font-medium text-[#091510] sm:text-lg">
                       {siteConfig.location}
                     </p>
                   </div>
@@ -192,15 +192,15 @@ export function Contact() {
               <div className="mt-7">
                 <a
                   href={`mailto:${siteConfig.emails.work}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#052E24] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#084234] dark:border dark:border-[#176149] dark:bg-[#072B20] dark:text-[#ECFDF5] dark:hover:bg-[#0A3B2C]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors duration-200 hover:bg-[#084234]"
                 >
                   <span>Send an email directly</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
 
-              <div className="mt-8 border-t border-[#DCE7E1] pt-6 dark:border-[#1E3229]">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A5D54] dark:text-[#8CA398]">
+              <div className="mt-8 border-t border-[#DCE7E1] pt-6">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#5D7369]">
                   Connect in
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -212,7 +212,7 @@ export function Contact() {
                       rel="noopener noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#DCE7E1] bg-[#F4F8F6] text-[#1A352C] transition-colors duration-200 hover:border-[#065F46] hover:text-[#065F46] dark:border-[#294338] dark:bg-[#16241E] dark:text-[#9BB5A8] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)] dark:hover:border-[#34D399]/45 dark:hover:bg-[#1B2D25] dark:hover:text-[#ECF5F0]"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#DCE7E1] bg-[#F2F7F4] text-[#1D352B] transition-colors duration-200 hover:border-[#065F46] hover:bg-[#ECF5F0] hover:text-[#052E24]"
                     >
                       {social.icon}
                     </a>
@@ -233,7 +233,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]"
+                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#5D7369]"
                 >
                   Name
                 </label>
@@ -243,14 +243,14 @@ export function Contact() {
                   type="text"
                   required
                   autoComplete="name"
-                  className="w-full rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#7A8F85] focus:border-[#065F46] focus:ring-1 focus:ring-[#065F46]/25 dark:border-[#274236] dark:bg-[#060B09] dark:text-[#ECF5F0] dark:placeholder:text-[#637D71] dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] dark:focus:border-[#34D399] dark:focus:ring-[#34D399]/25"
+                  className="w-full rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#5D7369] focus:border-[#065F46] focus:bg-white focus:ring-1 focus:ring-[#065F46]/20"
                   placeholder="Your name"
                 />
               </div>
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]"
+                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#5D7369]"
                 >
                   Email
                 </label>
@@ -260,14 +260,14 @@ export function Contact() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="w-full rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#7A8F85] focus:border-[#065F46] focus:ring-1 focus:ring-[#065F46]/25 dark:border-[#274236] dark:bg-[#060B09] dark:text-[#ECF5F0] dark:placeholder:text-[#637D71] dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] dark:focus:border-[#34D399] dark:focus:ring-[#34D399]/25"
+                  className="w-full rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#5D7369] focus:border-[#065F46] focus:bg-white focus:ring-1 focus:ring-[#065F46]/20"
                   placeholder="you@company.com"
                 />
               </div>
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]"
+                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#5D7369]"
                 >
                   Message
                 </label>
@@ -276,14 +276,14 @@ export function Contact() {
                   name="message"
                   required
                   rows={4}
-                  className="w-full resize-none rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#7A8F85] focus:border-[#065F46] focus:ring-1 focus:ring-[#065F46]/25 dark:border-[#274236] dark:bg-[#060B09] dark:text-[#ECF5F0] dark:placeholder:text-[#637D71] dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] dark:focus:border-[#34D399] dark:focus:ring-[#34D399]/25"
+                  className="w-full resize-none rounded-xl border border-[#D1E0D9] bg-[#F8FAF9] px-4 py-3 text-sm text-[#091510] outline-none transition-colors duration-200 placeholder:text-[#5D7369] focus:border-[#065F46] focus:bg-white focus:ring-1 focus:ring-[#065F46]/20"
                   placeholder="Tell me about your project or role..."
                 />
               </div>
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#052E24] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#084234] dark:border dark:border-[#176149] dark:bg-[#072B20] dark:text-[#ECFDF5] dark:hover:bg-[#0A3B2C]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors duration-200 hover:bg-[#084234]"
                 >
                   <span>Submit inquiry</span>
                   <svg

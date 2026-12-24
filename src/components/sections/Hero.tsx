@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, registerGsapPlugins } from "@/lib/gsap-config";
 import { siteConfig } from "@/config/site-data";
-import { HeroParticleField } from "@/components/ui/HeroParticleField";
 import { scrollToSection } from "@/lib/scroll";
 
 export function Hero() {
@@ -42,56 +42,33 @@ export function Hero() {
       className="relative z-10 flex min-h-[88vh] flex-col justify-between pt-28 pb-8 sm:pt-32 sm:pb-10"
       aria-label="Introduction"
     >
-      <div className="section-padding section-container my-auto max-w-7xl pt-6 sm:pt-8 lg:pt-10">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Left Column: Static Anchor */}
+      <div className="section-padding section-container my-auto max-w-7xl pt-4 sm:pt-6 lg:pt-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Grounded Engineering Identity */}
           <div className="lg:col-span-7">
-            {/* Status Pill */}
-            <div className="hero-enter mb-5 inline-flex items-center gap-2 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-1.5 text-[#065F46] sm:mb-6 dark:border-[#165944] dark:bg-[#07261E]/80 dark:text-[#6EE7B7]">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[11px] font-medium tracking-wide sm:text-xs">
-                {siteConfig.hero.availabilityBadge}
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="hero-enter text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-[#091510] sm:text-[3.35rem] lg:text-[3.65rem] xl:text-[4.35rem] dark:text-[#ECF5F0]">
+            <h1 className="hero-enter text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-[#091510] sm:text-[3.35rem] lg:text-[3.65rem] xl:text-[4.35rem]">
               {siteConfig.name}
             </h1>
 
-            {/* Subheading */}
-            <p className="hero-enter role-sheen mt-4 inline-block text-[1.25rem] font-medium leading-[1.3] tracking-[-0.015em] sm:mt-5 sm:text-[1.55rem] xl:text-[1.75rem]">
+            <p className="hero-enter mt-4 text-[1.25rem] font-medium leading-[1.3] tracking-[-0.015em] text-[#065F46] sm:mt-5 sm:text-[1.55rem] xl:text-[1.75rem]">
               {siteConfig.title}
             </p>
 
-            {/* 2-Line Bio */}
-            <p className="hero-enter mt-5 max-w-[48ch] text-[15.5px] leading-[1.7] text-[#4A5D54] sm:mt-6 sm:text-[16.5px] dark:text-[#8CA398]">
+            <p className="hero-enter mt-5 max-w-[48ch] text-[15.5px] leading-[1.7] text-[#4A5D54] sm:mt-6 sm:text-[16.5px]">
               {siteConfig.intro}
             </p>
 
-            {/* Action Row */}
-            <div className="hero-enter mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-              <button
-                type="button"
-                onClick={() => scrollToSection("#work")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#052E24] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
-              >
-                <span>View Selected Work</span>
-                <span aria-hidden="true">↓</span>
-              </button>
-
+            {/* Row 1: Utility & Profile Links */}
+            <div className="hero-enter mt-7 flex flex-wrap items-center gap-2.5">
               {/* GitHub */}
               <a
                 href={siteConfig.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
               >
                 <svg
-                  className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+                  className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -110,10 +87,10 @@ export function Hero() {
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
               >
                 <svg
-                  className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+                  className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -126,10 +103,10 @@ export function Hero() {
               {/* Email */}
               <a
                 href={`mailto:${siteConfig.emails.primary}`}
-                className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
               >
                 <svg
-                  className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+                  className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -143,32 +120,76 @@ export function Hero() {
                 </svg>
                 <span>Email</span>
               </a>
+
+              {/* Resume */}
+              <a
+                href={siteConfig.resume.file}
+                download
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
+              >
+                <svg
+                  className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m0 0l4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                </svg>
+                <span>Resume</span>
+              </a>
+            </div>
+
+            {/* Row 2: Primary CTA Anchored Below */}
+            <div className="hero-enter mt-6 sm:mt-7">
+              <button
+                type="button"
+                onClick={() => scrollToSection("#work")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-6 py-3 text-[14.5px] font-medium text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors duration-200 hover:bg-[#084234]"
+              >
+                <span>View Selected Work</span>
+                <span aria-hidden="true">↓</span>
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Interactive Magnetic Particle Morph Field */}
-          <div className="hero-enter lg:col-span-5 lg:mt-10 lg:pl-8 xl:mt-12 xl:pl-12">
-            <HeroParticleField />
+          {/* Right Column: Gallery Paper Mat Portrait */}
+          <div className="hero-enter flex items-center justify-center lg:col-span-5 lg:justify-end">
+            <div className="w-full max-w-[345px] rounded-2xl border border-[#DCE7E1] bg-white p-2.5 shadow-[0_18px_42px_-16px_rgba(5,46,36,0.14)] xl:max-w-[375px]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#ECF2EF]">
+                <Image
+                  src={siteConfig.profile.image}
+                  alt={siteConfig.profile.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 345px, 375px"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Completeness Frame */}
       <div className="section-padding section-container hero-enter max-w-7xl">
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE7E1] pt-4 dark:border-[#1E3229]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE7E1] pt-4">
           <button
             type="button"
-            onClick={() => scrollToSection("#profile")}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-[#4A5D54] transition-colors hover:text-[#065F46] dark:text-[#8CA398] dark:hover:text-[#34D399]"
+            onClick={() => scrollToSection("#work")}
+            className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-[#5D7369] transition-colors hover:text-[#065F46]"
           >
             <span>Scroll to explore</span>
             <span aria-hidden="true">↓</span>
           </button>
-          <p className="font-mono text-xs text-[#4A5D54] dark:text-[#8CA398]">
+          <p className="font-mono text-xs text-[#5D7369]">
             Dhaka, BD ·{" "}
             <a
               href={`mailto:${siteConfig.emails.primary}`}
-              className="transition-colors hover:text-[#065F46] dark:hover:text-[#34D399]"
+              className="transition-colors hover:text-[#065F46]"
             >
               {siteConfig.emails.primary}
             </a>

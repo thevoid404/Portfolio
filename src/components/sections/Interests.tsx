@@ -99,7 +99,7 @@ function QuantumMotif({ className }: { className?: string }) {
 
 function renderCornerMotif(motif: ResearchFrontier["motif"]) {
   const baseClass =
-    "pointer-events-none absolute top-5 right-5 h-12 w-12 text-[#065F46] opacity-15 transition-opacity duration-200 group-hover:opacity-30 group-data-[spotlight=active]:opacity-30 dark:text-[#34D399] dark:opacity-20 dark:group-hover:opacity-35 dark:group-data-[spotlight=active]:opacity-35";
+    "pointer-events-none absolute top-5 right-5 h-12 w-12 text-[#065F46] opacity-15 transition-opacity duration-200 group-hover:opacity-30 group-data-[spotlight=active]:opacity-30";
 
   if (motif === "chip") return <ChipMotif className={baseClass} />;
   if (motif === "constellation") return <ConstellationMotif className={baseClass} />;
@@ -159,34 +159,34 @@ export function Interests() {
           {interests.frontiers.map((frontier) => (
             <article
               key={frontier.id}
-              className="research-card plane-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-300 hover:border-[#059669]/50 data-[spotlight=active]:border-[#065F46] sm:p-7 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] dark:hover:border-[#34D399]/45 dark:data-[spotlight=active]:border-[#34D399]"
+              className="research-card plane-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-300 hover:border-[#065F46]/45 data-[spotlight=active]:border-[#065F46] sm:p-7"
             >
               {/* Left Bidirectional Spotlight Accent Bar */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 bottom-4 left-0 w-[2px] origin-center scale-y-0 bg-[#065F46] opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100 dark:bg-[#34D399]"
+                className="pointer-events-none absolute top-4 bottom-4 left-0 w-[2px] origin-center scale-y-0 bg-[#065F46] opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100"
               />
               {renderCornerMotif(frontier.motif)}
 
               <div>
-                <span className="inline-flex items-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wider text-[#065F46] dark:border-[#165944] dark:bg-[#07261E] dark:text-[#6EE7B7]">
+                <span className="inline-flex items-center rounded-full border border-[#CFE0D8] bg-[#ECF5F0] px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wider text-[#052E24]">
                   {frontier.status}
                 </span>
 
-                <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#091510] transition-colors group-hover:text-[#065F46] dark:text-[#ECF5F0] dark:group-hover:text-[#34D399]">
+                <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#091510] transition-colors group-hover:text-[#065F46]">
                   {frontier.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#4A5D54]">
                   {frontier.summary}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-[#DCE7E1] pt-4 dark:border-[#1E3229]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#065F46] dark:text-[#34D399]">
+              <div className="mt-6 border-t border-[#DCE7E1] pt-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#065F46]">
                   Exploration
                 </p>
-                <p className="mt-1 text-xs italic leading-relaxed text-[#091510] dark:text-[#ECF5F0]/85">
+                <p className="mt-1 text-xs italic leading-relaxed text-[#091510]">
                   “{frontier.centralQuestion}”
                 </p>
               </div>
@@ -198,10 +198,10 @@ export function Interests() {
         <div className="mt-8">
           <div className="mb-4 flex items-center gap-2">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-[#10B981]"
+              className="h-1.5 w-1.5 rounded-full bg-[#065F46]"
               aria-hidden="true"
             />
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#065F46] dark:text-[#34D399]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#065F46]">
               Active Engineering Craft
             </h3>
           </div>
@@ -210,26 +210,26 @@ export function Interests() {
             {interests.crafts.map((craft) => (
               <article
                 key={craft.id}
-                className="research-card plane-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-5 transition-colors duration-300 hover:border-[#059669]/50 data-[spotlight=active]:border-[#065F46] dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] dark:hover:border-[#34D399]/45 dark:data-[spotlight=active]:border-[#34D399]"
+                className="research-card plane-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE7E1] bg-white p-5 transition-colors duration-300 hover:border-[#065F46]/45 data-[spotlight=active]:border-[#065F46]"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-3.5 bottom-3.5 left-0 w-[2px] origin-center scale-y-0 bg-[#065F46] opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100 dark:bg-[#34D399]"
+                  className="pointer-events-none absolute top-3.5 bottom-3.5 left-0 w-[2px] origin-center scale-y-0 bg-[#065F46] opacity-0 transition-[transform,opacity] duration-300 group-data-[spotlight=active]:scale-y-100 group-data-[spotlight=active]:opacity-100"
                 />
                 <div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#065F46] dark:text-[#34D399]">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#065F46]">
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-[#10B981]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#065F46]"
                       aria-hidden="true"
                     />
                     <span>{craft.status}</span>
                   </div>
 
-                  <h4 className="mt-2.5 text-base font-semibold tracking-tight text-[#091510] transition-colors group-hover:text-[#065F46] dark:text-[#ECF5F0] dark:group-hover:text-[#34D399]">
+                  <h4 className="mt-2.5 text-base font-semibold tracking-tight text-[#091510] transition-colors group-hover:text-[#065F46]">
                     {craft.title}
                   </h4>
 
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D54]">
                     {craft.description}
                   </p>
                 </div>

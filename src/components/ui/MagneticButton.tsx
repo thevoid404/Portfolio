@@ -66,11 +66,10 @@ export function MagneticButton({
 
   const variants = {
     primary:
-      "bg-[#052E24] text-white hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]",
+      "border border-[#0A4536] bg-[#052E24] text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] hover:bg-[#084234]",
     secondary:
-      "border border-[#DCE7E1] bg-white text-[#091510] hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]",
-    ghost:
-      "text-[#4A5D54] hover:text-[#065F46] dark:text-[#8CA398] dark:hover:text-[#34D399]",
+      "border border-[#DCE7E1] bg-white text-[#1D352B] hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]",
+    ghost: "text-[#4A5D54] hover:text-[#065F46]",
   };
 
   const sharedClass = cn(

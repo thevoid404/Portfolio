@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
-import { ThemeProvider } from "@/providers/ThemeProvider";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Preloader } from "@/components/ui/Preloader";
 import "./globals.css";
@@ -146,16 +145,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} light`}
-      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
-        {/* Anti-FOUC Theme Initialization Script (Defaults strictly to light mode) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.classList.remove("light");}else{document.documentElement.classList.remove("dark");document.documentElement.classList.add("light");}}catch(e){}})()`,
-          }}
-        />
         {/* Entity & Site Structured Data (JSON-LD) */}
         <script
           type="application/ld+json"
@@ -164,14 +156,12 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-[#10B981]/20 selection:text-foreground">
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <Preloader />
-            <AmbientBackground />
-            {children}
-          </SmoothScrollProvider>
-        </ThemeProvider>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-[#065F46]/15 selection:text-[#091510]">
+        <SmoothScrollProvider>
+          <Preloader />
+          <AmbientBackground />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

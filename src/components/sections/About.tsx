@@ -50,79 +50,84 @@ export function About() {
           label="ABOUT"
           title={siteConfig.about.headline}
           titleClassName="text-2xl sm:text-3xl lg:text-4xl max-w-2xl leading-tight"
-          description="Software engineering grounded in empathy, systems thinking, and solving real user friction."
         />
 
         <div className="plane-perspective grid grid-cols-1 gap-5 md:grid-cols-12">
-          {/* Story Card: The Perspective */}
+          {/* Story Card: Background */}
           <article className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-7">
             <h3
               id="about-heading"
-              className="mb-5 text-lg font-semibold text-[#091510] dark:text-[#ECF5F0]"
+              className="mb-5 text-lg font-semibold text-[#091510]"
             >
-              The perspective
+              Background
             </h3>
-            <div className="space-y-4 text-sm leading-relaxed text-[#4A5D54] sm:text-base dark:text-[#8CA398]">
+            <div className="space-y-4 text-sm leading-relaxed text-[#4A5D54] sm:text-base">
               {siteConfig.about.story.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
           </article>
 
-          {/* Right Card: Metadata, Beyond the Screen & Availability */}
+          {/* Right Card: Metadata, Beyond the Screen & Currently */}
           <div className="plane-card bento-card col-span-1 flex flex-col justify-between rounded-2xl p-6 sm:p-8 md:col-span-5">
-            <div className="grid grid-cols-2 gap-4 border-b border-[#DCE7E1] pb-5 dark:border-[#1E3229]">
+            <div className="grid grid-cols-2 gap-4 border-b border-[#DCE7E1] pb-5">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
                   Based in
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base dark:text-[#ECF5F0]">
+                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base">
                   {siteConfig.location}
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
                   Languages
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base dark:text-[#ECF5F0]">
+                <p className="mt-1 text-sm font-semibold text-[#091510] sm:text-base">
                   {siteConfig.about.languages}
                 </p>
               </div>
             </div>
 
             <div className="space-y-3 py-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
                 Beyond the screen
               </p>
               <div className="space-y-2.5">
                 {siteConfig.about.beyondScreen.map((item) => (
                   <div key={item.title}>
-                    <span className="text-sm font-semibold text-[#091510] dark:text-[#ECF5F0]">
+                    <span className="block text-sm font-semibold text-[#091510]">
                       {item.title}
                     </span>
-                    <p className="text-xs text-[#4A5D54] dark:text-[#8CA398]">
-                      {item.description}
-                    </p>
+                    {"hasCrownIcon" in item && item.hasCrownIcon ? (
+                      <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[#4A5D54]">
+                        <span>{item.description}</span>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="h-[15px] w-[15px] shrink-0 text-[#065F46] opacity-85"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.5 20.5C2.2 15.5 2.2 7.5 7.2 2.2C5.0 7.8 5.4 13.8 9.2 17.8Q12 18.8 14.8 17.8C18.6 13.8 19.0 7.8 16.8 2.2C21.8 7.5 21.8 15.5 17.5 20.5Q12 19.2 6.5 20.5Z" />
+                        </svg>
+                      </p>
+                    ) : (
+                      <p className="text-xs text-[#4A5D54]">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="border-t border-[#DCE7E1] pt-4 dark:border-[#1E3229]">
-              <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-3 dark:border-[#294338] dark:bg-[#16241E] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)]">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2 w-2 rounded-full bg-[#10B981]"
-                    aria-hidden="true"
-                  />
-                  <span className="text-xs font-semibold text-[#065F46] dark:text-[#6EE7B7]">
-                    {siteConfig.about.availability.status}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-[#065F46]/90 dark:text-[#8CA398]">
-                  {siteConfig.about.availability.detail}
-                </p>
-              </div>
+            <div className="mt-auto border-t border-[#DCE7E1] pt-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5D7369]">
+                Currently
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D54]">
+                {siteConfig.about.currently}
+              </p>
             </div>
           </div>
 
@@ -130,10 +135,10 @@ export function About() {
           <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
             <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h3 className="text-lg font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]">
+                <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
                   Tech Stack
                 </h3>
-                <p className="mt-1 text-sm text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="mt-1 text-sm text-[#4A5D54]">
                   Tools I work with day to day.
                 </p>
               </div>
@@ -149,42 +154,42 @@ export function About() {
 
           {/* What I Build Block */}
           <div className="plane-card bento-card col-span-1 rounded-2xl p-6 sm:p-8 md:col-span-12">
-            <h3 className="text-lg font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]">
+            <h3 className="text-lg font-semibold tracking-tight text-[#091510]">
               What I build
             </h3>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
                 {
-                  title: "Full-stack web apps with Next.js, NestJS & PostgreSQL",
-                  desc: "Production web applications built with strict TypeScript, modular architecture, and reliable data layers.",
+                  title: "Web apps with Next.js, NestJS & PostgreSQL",
+                  desc: "Production web applications built with TypeScript, modular backend services, and clean database schemas.",
                 },
                 {
-                  title: "AI agent workflows with LangGraph & structured validation",
-                  desc: "Reliable agent systems with dependable tool calling, clear multi-step workflows, and live monitoring.",
+                  title: "AI agent workflows with LangGraph & validation",
+                  desc: "Reliable agent systems with structured tool calling, clear multi step workflows, and execution tracing.",
                 },
                 {
-                  title: "Real-time backends using Socket.io, Redis & Docker",
-                  desc: "Event-driven real-time services with fast caching, containerized setups, and solid APIs.",
+                  title: "Live backends using Socket.io, Redis & Docker",
+                  desc: "Event driven services with fast caching, containerized setups, and steady APIs.",
                 },
                 {
-                  title: "Clean, responsive interfaces with thoughtful motion",
-                  desc: "Polished, accessible user experiences crafted with Tailwind CSS and fluid, performant GSAP animation.",
+                  title: "Clean, responsive interfaces with smooth motion",
+                  desc: "Accessible web interfaces built with Tailwind CSS and lightweight GSAP interactions.",
                 },
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#059669]/50 sm:p-5 dark:border-[#294338] dark:bg-[#16241E] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)] dark:hover:border-[#34D399]/45 dark:hover:bg-[#1B2D25]"
+                  className="flex items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-4 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-5"
                 >
                   <span
-                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#065F46]"
                     aria-hidden="true"
                   />
                   <div>
-                    <h4 className="text-sm font-semibold text-[#091510] dark:text-[#ECF5F0]">
+                    <h4 className="text-sm font-semibold text-[#091510]">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A5D54]">
                       {item.desc}
                     </p>
                   </div>

@@ -119,16 +119,16 @@ export function TechIcon({ skill, className }: TechIconProps) {
   return (
     <div
       className={cn(
-        "group flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-5 transition-colors duration-200 hover:border-[#059669]/50 hover:bg-[#ECFDF5]/60 dark:border-[#294338] dark:bg-[#16241E] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.08)] dark:hover:border-[#34D399]/45 dark:hover:bg-[#1B2D25]",
+        "group flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FAF9] p-5 transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#ECF5F0]",
         className
       )}
     >
       <Icon
         className={cn(
-          "h-8 w-8 text-[#4A5D54] transition-colors duration-200 group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+          "h-8 w-8 text-[#4A5D54] transition-colors duration-200 group-hover:text-[#065F46]"
         )}
       />
-      <span className="text-xs font-medium tracking-wide text-[#4A5D54] transition-colors duration-200 group-hover:text-[#091510] dark:text-[#8CA398] dark:group-hover:text-[#ECF5F0]">
+      <span className="text-xs font-medium tracking-wide text-[#4A5D54] transition-colors duration-200 group-hover:text-[#091510]">
         {skill.name}
       </span>
     </div>

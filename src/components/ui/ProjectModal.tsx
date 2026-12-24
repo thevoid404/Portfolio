@@ -89,29 +89,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       <div
         ref={overlayRef}
-        className="absolute inset-0 bg-[#052E24]/50 backdrop-blur-md dark:bg-black/75"
+        className="absolute inset-0 bg-[#052E24]/45 backdrop-blur-md"
         onClick={handleClose}
         aria-hidden="true"
       />
       <div
         ref={panelRef}
         className={cn(
-          "relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#DCE7E1] bg-white dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_24px_56px_-16px_rgba(0,0,0,0.9)]"
+          "relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#DCE7E1] bg-white shadow-[0_24px_56px_-16px_rgba(5,46,36,0.28)]"
         )}
         data-lenis-prevent
       >
-        <div
-          className={cn(
-            "relative flex h-32 items-end border-b border-[#DCE7E1] bg-[#052E24] p-6 sm:h-40 sm:p-8 dark:border-[#1A2B23] dark:bg-[#071F18]"
-          )}
-        >
-          <p className="font-mono text-xs uppercase tracking-widest text-[#6EE7B7]">
+        <div className="relative flex h-32 items-end border-b border-[#DCE7E1] bg-[#052E24] p-6 sm:h-40 sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#A7F3D0]">
             {project.year} · {project.role}
           </p>
           <button
             type="button"
             onClick={handleClose}
-            className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#165944] bg-[#07261E] text-[#ECFDF5] transition-colors hover:bg-[#0B352A]"
+            className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#0A4536] bg-[#084234] text-white transition-colors hover:bg-[#065F46]"
             aria-label="Close project details"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -128,25 +124,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="p-6 sm:p-8">
           <h2
             id="modal-title"
-            className="text-3xl font-semibold tracking-tight text-[#091510] dark:text-[#ECF5F0]"
+            className="text-3xl font-semibold tracking-tight text-[#091510]"
           >
             {project.title}
           </h2>
-          <p className="mt-2 text-lg text-[#065F46] dark:text-[#34D399]">
-            {project.tagline}
-          </p>
+          <p className="mt-2 text-lg text-[#065F46]">{project.tagline}</p>
 
-          <p className="mt-5 text-base leading-relaxed text-[#4A5D54] dark:text-[#8CA398]">
+          <p className="mt-5 text-base leading-relaxed text-[#4A5D54]">
             {project.longDescription}
           </p>
 
-          <div className="mt-7 grid grid-cols-3 gap-4 border-y border-[#DCE7E1] py-6 dark:border-[#1E3229]">
+          <div className="mt-7 grid grid-cols-3 gap-4 border-y border-[#DCE7E1] py-6">
             {project.metrics.map((metric) => (
               <div key={metric.label} className="text-center sm:text-left">
-                <p className="text-lg font-semibold text-[#065F46] sm:text-xl dark:text-[#34D399]">
+                <p className="text-lg font-semibold text-[#065F46] sm:text-xl">
                   {metric.value}
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="mt-1 font-mono text-[11px] text-[#5D7369]">
                   {metric.label}
                 </p>
               </div>
@@ -157,7 +151,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-[#DCE7E1] bg-[#F8FAF9] px-3 py-1 font-mono text-xs text-[#091510] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4]"
+                className="rounded-lg border border-[#DCE7E1] bg-[#ECF5F0] px-3 py-1 font-mono text-xs text-[#052E24]"
               >
                 {tag}
               </span>
@@ -170,7 +164,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#052E24] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-5 py-2.5 text-sm font-medium text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors hover:bg-[#084234]"
               >
                 View live
                 <span aria-hidden="true">↗</span>
@@ -181,7 +175,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-5 py-2.5 text-sm font-medium text-[#091510] transition-colors hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#263E34] dark:bg-[#13201A] dark:text-[#DCECE4] dark:hover:border-[#34D399]/50 dark:hover:bg-[#192B23] dark:hover:text-[#34D399]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-5 py-2.5 text-sm font-medium text-[#1D352B] transition-colors hover:border-[#065F46]/45 hover:bg-[#F2F7F4] hover:text-[#052E24]"
               >
                 Source code
                 <span aria-hidden="true">↗</span>
@@ -192,7 +186,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.kaggleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#052E24] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#084032] dark:border dark:border-[#165944] dark:bg-[#083025] dark:text-[#ECFDF5] dark:hover:bg-[#0B352A]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0A4536] bg-[#052E24] px-5 py-2.5 text-sm font-medium text-white shadow-[0_6px_18px_-4px_rgba(5,46,36,0.28)] transition-colors hover:bg-[#084234]"
               >
                 Kaggle Notebook
                 <span aria-hidden="true">↗</span>
@@ -203,7 +197,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.certificateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-5 py-2.5 text-sm font-medium text-[#065F46] transition-colors hover:border-[#059669]/50 dark:border-[#165944] dark:bg-[#07261E] dark:text-[#6EE7B7]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F0DCA8] bg-[#FEF9EC] px-5 py-2.5 text-sm font-medium text-[#925E18] transition-colors hover:border-[#925E18]/50"
               >
                 Award / Certificate
                 <span aria-hidden="true">↗</span>

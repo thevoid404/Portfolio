@@ -106,7 +106,7 @@ export const siteConfig = {
   },
   location: "Dhaka, Bangladesh",
   intro:
-    "Building full-stack web applications and AI systems—from clean interfaces down to reliable backends.",
+    "Computer Science student building web apps, practical AI tools, and business automation systems. I care about clean interfaces, reliable backends, and software that holds up in daily use.",
 
   hero: {
     availabilityBadge: "Available for engineering roles & select builds",
@@ -115,27 +115,27 @@ export const siteConfig = {
   activeVentures: [
     {
       name: "Aria",
-      role: "Co-Founder · AI Support & Store Operations",
-      accent: "#10b981",
-      dotColor: "bg-emerald-400",
-      link: "https://aria-autonomous-agent-puce.vercel.app/",
+      role: "Cofounder · Product & AI Engineer",
+      accent: "#065F46",
+      dotColor: "bg-[#065F46]",
+      link: "https://www.ariadesk.app/",
     },
     {
       name: "Nexus Studio",
-      role: "Co-Founder · Digital Product & Web Agency",
-      accent: "#14b8a6",
-      dotColor: "bg-teal-400",
-      link: "https://digital-agency-gamma-lac.vercel.app/",
+      role: "Cofounder · AI Systems Engineer",
+      accent: "#052E24",
+      dotColor: "bg-[#052E24]",
+      link: "https://nexus-studio-bd.vercel.app/",
     },
   ],
 
   profile: {
     image: "/profile.jpg",
-    alt: "Ashraf Uddin Ahmed Anas (Ahmed Anas) — Full Stack and Applied AI Engineer in Dhaka, Bangladesh",
-    tagline: "Full-Stack & Applied AI Engineer",
-    bio: "Final-year CSE student building full-stack web apps and AI tools. Focused on clean code, dependable backends, and practical workflows.",
+    alt: "Ashraf Uddin Ahmed Anas (Ahmed Anas), Full Stack and Applied AI Engineer in Dhaka, Bangladesh",
+    tagline: "Full Stack & Applied AI Engineer",
+    bio: "Final year CSE student building web apps and AI tools. Focused on clean code, reliable backends, and practical workflows.",
     highlights: [
-      "Full-Stack & AI Systems",
+      "Full Stack & AI Systems",
       "Open to engineering roles",
       "Based in Dhaka, Bangladesh",
     ],
@@ -145,7 +145,7 @@ export const siteConfig = {
     university: "Southeast University",
     faculty: "Faculty of Science & Engineering",
     program: "B.Sc. in Computer Science & Engineering",
-    status: "Final-Year Undergraduate",
+    status: "Final Year Undergraduate",
     cgpa: "3.86 / 4.00",
     location: "Dhaka, Bangladesh",
     subtitle: "Formal computer science education and academic track.",
@@ -188,28 +188,32 @@ export const siteConfig = {
   },
 
   about: {
-    headline:
-      "I’m more interested in understanding a problem than rushing to look like I have the answer.",
+    headline: "A bit about me",
     story: [
-      "I’m Ashraf Uddin Ahmed Anas—a final-year Computer Science & Engineering student at Southeast University in Dhaka.",
-      "Most of how I think about software didn’t come from chasing frameworks; it came from sitting with messy, real-world problems until they actually made sense. Moving from monolithic stacks into structured backend and AI systems taught me something simple: good engineering is mostly empathy. When you genuinely understand the friction someone is dealing with, the right architecture starts revealing itself.",
-      "I don’t tie my identity to a single stack. If something is genuinely worth building, I’d rather learn whatever the problem asks for than force every idea into what I already know.",
+      "I am Ashraf Uddin Ahmed Anas, a final year Computer Science and Engineering student at Southeast University in Dhaka. I picked CSE because I was curious about fields like physics and astronomy, and it connects to all of them.",
+      "Everything I have built came without taking a single course. Figuring things out on my own, even through moments of confusion, is what built my habit of thinking deeper and catching edge cases.",
+      "I moved from HTML and CSS through React, Next.js, MERN, and NestJS into AI automation with LangChain and LangGraph, and recently started putting more time into research. With AI lowering the barrier between stacks, I can just use whatever fits the problem.",
     ],
     languages: "English · Bengali",
     beyondScreen: [
       {
         title: "DIY & Making",
-        description: "Building practical things I actually need from scratch.",
+        description:
+          "Built a drone and put together and tuned the home theater system at my house.",
       },
       {
         title: "Photography",
-        description: "Drawn to framing, natural light, and visual detail.",
+        description:
+          "I take calm, quiet photos when I want a break from screens.",
       },
       {
         title: "Cinema & Series",
-        description: "Always up for sharp storytelling and good pacing.",
+        description: "For glorious purpose.",
+        hasCrownIcon: true,
       },
     ],
+    currently:
+      "Finishing my final year, getting more into research, and building custom AI automation systems.",
     availability: {
       status: "Open to Opportunities",
       detail:
@@ -248,7 +252,7 @@ export const siteConfig = {
         title: "Edge AI",
         status: "Exploring",
         summary:
-          "Running efficient inference, quantization, and intelligence under strict memory and hardware constraints.",
+          "Running efficient inference and quantization under strict memory and hardware limits.",
         centralQuestion:
           "How small can a model get before it loses genuine reasoning?",
         motif: "chip",
@@ -258,7 +262,7 @@ export const siteConfig = {
         title: "Federated Learning",
         status: "Exploring",
         summary:
-          "Decentralized, privacy-preserving training where distributed nodes learn collaboratively without raw data transfer.",
+          "Decentralized training where distributed nodes learn together without sharing raw local data.",
         centralQuestion:
           "How can intelligence improve globally while sensitive data stays strictly local?",
         motif: "constellation",
@@ -268,7 +272,7 @@ export const siteConfig = {
         title: "Embedded Systems",
         status: "Exploring",
         summary:
-          "Connecting computers to the physical world through sensors, vision, and AI. Currently building a vision-controlled robotic arm assistant in a university lab project.",
+          "Connecting software to hardware through sensors, vision, and AI. Currently building a vision guided robotic arm assistant in a university lab project.",
         centralQuestion:
           "How can we build machines that can see, understand, and interact with the physical world?",
         motif: "embedded",
@@ -280,21 +284,21 @@ export const siteConfig = {
         title: "Agentic AI & LLM Orchestration",
         status: "Active Practice",
         description:
-          "LangChain, LangGraph, and dependable tool-calling workflows built for real operations.",
+          "LangChain, LangGraph, and reliable tool calling workflows built for daily operations.",
       },
       {
         id: "real-time-systems",
-        title: "Real-Time Backend Systems",
+        title: "Real Time Backend Systems",
         status: "Active Practice",
         description:
-          "Solid, event-driven backends powered by NestJS, Socket.io, Redis, Docker, and PostgreSQL.",
+          "Event driven backends built with NestJS, Socket.io, Redis, Docker, and PostgreSQL.",
       },
       {
         id: "interactive-web",
         title: "Interactive Web Engineering",
         status: "Active Practice",
         description:
-          "Tactile, high-performance interfaces engineered with Next.js, TypeScript, and fluid GSAP motion.",
+          "Clean, responsive interfaces built with Next.js, TypeScript, and smooth GSAP interactions.",
       },
     ] as EngineeringCraft[],
   },
@@ -340,10 +344,10 @@ export const projects: Project[] = [
     title: "Aria",
     tagline: "AI Customer Support & Order Management",
     description:
-      "An AI support and store management platform built with live real-time chat and dependable order verification.",
+      "AI support and store management platform with live chat and structured order verification.",
     longDescription:
-      "Aria is an AI assistant built to handle everyday customer support and store orders with dependable accuracy. Built on Next.js and NestJS, Aria connects live real-time chat with multi-step AI agents using LangChain and LangGraph. It uses Redis for fast session memory, PostgreSQL for customer and order records, and Docker for smooth, reproducible execution.",
-    role: "Co-Founder & Full-Stack Engineer",
+      "Aria handles everyday customer support and store orders with consistent accuracy. Built on Next.js and NestJS, it connects live chat with multi step AI agents using LangChain and LangGraph, backed by Redis for session memory, PostgreSQL for customer and order records, and Docker for reproducible deployment.",
+    role: "Full Stack & AI Engineer",
     year: "2026",
     featuredSpan: "wide",
     glowColor: "rgba(139, 92, 246, 0.28)",
@@ -363,24 +367,24 @@ export const projects: Project[] = [
     ],
     metrics: [
       { label: "Orchestration", value: "LangGraph" },
-      { label: "Real-Time Protocol", value: "Socket.io" },
+      { label: "Live Protocol", value: "Socket.io" },
       { label: "State & Cache", value: "Redis + PG" },
     ],
-    gradient: "from-emerald-950/80 via-teal-900/40 to-charcoal-950",
-    accent: "#10b981",
-    link: "https://aria-autonomous-agent-puce.vercel.app/",
+    gradient: "from-[#052E24] via-[#065F46] to-[#091510]",
+    accent: "#065F46",
+    link: "https://www.ariadesk.app/",
     github: "https://github.com/thevoid404/Aria",
   },
   {
     id: "audiolux",
     slug: "audiolux",
     title: "AudioLux",
-    tagline: "Modern Full-Stack Audio E-Commerce Platform",
+    tagline: "Audio Equipment Storefront",
     description:
-      "Full-stack audio commerce storefront built for crisp product discovery and seamless checkout.",
+      "Audio equipment storefront with catalog filtering, product pages, and checkout flow.",
     longDescription:
-      "AudioLux is a high-performance audio equipment e-commerce and showcase platform crafted for audiophiles and producers. Built with Next.js, React, and TypeScript on the frontend paired with a modular Node.js backend and optimized database schema, AudioLux delivers instantaneous catalog filtering, responsive product showcases, fluid shopping cart interactions, and optimized media delivery.",
-    role: "Full-Stack Contributor (frontend, backend & database)",
+      "AudioLux is an audio equipment storefront built with Next.js, React, and TypeScript on the frontend, paired with a NestJS backend and PostgreSQL database for catalog filtering, product pages, cart state, and order handling.",
+    role: "Full Stack Contributor",
     year: "2025",
     featuredSpan: "standard",
     glowColor: "rgba(20, 184, 166, 0.25)",
@@ -389,9 +393,9 @@ export const projects: Project[] = [
       "AudioLux full-stack audio e-commerce web application developed by Ahmed Anas",
     tags: ["Next.js", "NestJS", "PostgreSQL", "TypeScript", "Firebase"],
     metrics: [
-      { label: "Browsing Flow", value: "Sub-second UX" },
-      { label: "Architecture", value: "Next.js Full-Stack" },
-      { label: "Data Layer", value: "PostgreSQL DB" },
+      { label: "Frontend", value: "Next.js + TS" },
+      { label: "Backend", value: "NestJS API" },
+      { label: "Data Layer", value: "PostgreSQL" },
     ],
     gradient: "from-teal-950/80 via-slate-900/40 to-charcoal-950",
     accent: "#14b8a6",
@@ -402,12 +406,12 @@ export const projects: Project[] = [
     id: "creators-vault",
     slug: "creators-vault",
     title: "Creators Vault",
-    tagline: "Intelligent Digital Asset Management Workspace",
+    tagline: "Digital Asset Management Workspace",
     description:
-      "Intelligent digital asset workspace with semantic search and cross-project relationship tracking.",
+      "Digital asset workspace with semantic search and project relationship tracking.",
     longDescription:
-      "An intelligent digital asset management workspace for creators, designers and developers. Collect, organize, connect and search every digital asset you work with — uploads, pasted URLs, marketplace purchases, code snippets, fonts — in one place, with relationship tracking (\"used in the AudioLux dashboard\") and search by meaning, not just filename.",
-    role: "Creator & Full-Stack Engineer",
+      "A digital asset management workspace for creators, designers, and developers. Collect, organize, link, and search uploads, pasted URLs, purchases, code snippets, and fonts in one place, with relationship tracking and semantic search by meaning rather than filename alone.",
+    role: "Creator & Full Stack Engineer",
     year: "2026",
     featuredSpan: "standard",
     glowColor: "rgba(245, 158, 11, 0.22)",
@@ -416,9 +420,9 @@ export const projects: Project[] = [
       "Creators Vault digital asset management workspace built by Developer Anas",
     tags: ["Next.js", "NestJS", "PostgreSQL"],
     metrics: [
-      { label: "Search Engine", value: "Semantic Search" },
-      { label: "Asset Graphs", value: "Relationship Track" },
-      { label: "Architecture", value: "Next.js + NestJS" },
+      { label: "Search", value: "Semantic Search" },
+      { label: "Asset Links", value: "Relationship Graph" },
+      { label: "Stack", value: "Next.js + NestJS" },
     ],
     gradient: "from-amber-950/80 via-orange-900/30 to-charcoal-950",
     accent: "#f59e0b",
@@ -429,27 +433,27 @@ export const projects: Project[] = [
     id: "nexus-studio",
     slug: "nexus-studio",
     title: "Nexus Studio",
-    tagline: "High-Craft Digital Product & Web Agency Platform",
+    tagline: "Applied AI & Software Studio",
     description:
-      "High-craft digital agency platform designed with responsive layouts and fluid motion.",
+      "Applied AI and software studio building custom AI agents, workflow automations, and web or SaaS products.",
     longDescription:
-      "Nexus Studio is our digital product studio web platform engineered to demonstrate high-craft interactive web engineering. The application leverages Next.js, React, and Tailwind CSS along with advanced GSAP timeline orchestration and scroll-triggered animations to deliver tactile, cinematic browsing without sacrificing Lighthouse performance or accessibility.",
-    role: "Co-Founder & Frontend Engineer",
+      "Nexus Studio is a technical studio building custom AI agents, RAG systems, workflow automations, internal tools, and custom web, mobile, and SaaS products for businesses that outgrow basic visual workflow builders.",
+    role: "Cofounder & AI Systems Engineer",
     year: "2026",
     featuredSpan: "medium",
     glowColor: "rgba(52, 211, 153, 0.25)",
     previewImage: "/images/projects/nexus-studio.png",
     previewAlt:
       "Nexus Studio digital product and web engineering agency website by Ashraf Uddin Anas",
-    tags: ["Next.js", "Tailwind CSS", "GSAP", "React"],
+    tags: ["Next.js", "TypeScript", "LangGraph", "AI Agents"],
     metrics: [
-      { label: "Motion Engine", value: "GSAP" },
-      { label: "Design Craft", value: "Fluid Motion" },
-      { label: "Performance", value: "Optimized" },
+      { label: "Focus", value: "AI Agents & RAG" },
+      { label: "Delivery", value: "Web & SaaS" },
+      { label: "Support", value: "Managed Ops" },
     ],
-    gradient: "from-emerald-950/80 via-teal-950/40 to-charcoal-950",
-    accent: "#10b981",
-    link: "https://digital-agency-gamma-lac.vercel.app/",
+    gradient: "from-[#052E24] via-[#065F46] to-[#091510]",
+    accent: "#065F46",
+    link: "https://nexus-studio-bd.vercel.app/",
     github: "https://github.com/thevoid404",
   },
   /* =========================================================================
@@ -485,53 +489,53 @@ export const projects: Project[] = [
 export const experiences: Milestone[] = [
   {
     id: "1",
-    role: "Co-Founder & Full-Stack Engineer — Aria",
-    company: "Active Venture · AI Support & Store Operations",
-    period: "2026 — Present",
+    role: "Cofounder · Product & AI Engineer",
+    company: "AI COMMERCE & SUPPORT PLATFORM",
+    period: "Since 2026",
     location: "Dhaka, Bangladesh",
     status: "Active",
-    accent: "#10b981",
+    accent: "#065F46",
     description:
-      "Building an AI support platform that handles customer inquiries and automates store orders from frontend to database.",
+      "Building an AI operations desk for Bangladeshi online shops so owners stop spending their nights answering repetitive inbox messages and booking parcels manually.",
     highlights: [
-      "Built multi-step AI agent workflows with LangGraph and dependable order verification",
-      "Engineered real-time bidirectional WebSocket event streams with Socket.io and Redis cache",
-      "Built containerized Docker microservices paired with relational PostgreSQL schemas",
+      "Handles buyer messages, product photos, and Bangla voice notes across WhatsApp, Messenger, Instagram, and web storefronts from one inbox.",
+      "Takes orders directly in chat, negotiates within store discount limits, checks live stock so prices are never guessed, and hands tricky cases to human staff.",
+      "Screens buyer delivery history across Steadfast, Pathao, and RedX to flag risky orders before booking parcels automatically across five local couriers.",
     ],
   },
   {
     id: "2",
-    role: "Co-Founder — Nexus Studio",
-    company: "Active Venture · Digital Product & Web Agency",
-    period: "2026 — Present",
+    role: "Cofounder · AI Systems Engineer",
+    company: "APPLIED AI & SOFTWARE STUDIO",
+    period: "Since 2026",
     location: "Dhaka, Bangladesh",
     status: "Active",
-    accent: "#14b8a6",
+    accent: "#065F46",
     description:
-      "Running our digital web studio—designing and shipping high-craft modern web experiences for brands, startups, and high-performance products.",
+      "Running a small technical studio focused on custom AI agents and software for businesses that outgrow basic drag and drop tools like n8n or Make.",
     highlights: [
-      "Directing frontend motion craft, responsive layouts, and interactive design systems with GSAP",
-      "Delivering sub-second load times and 98+ Lighthouse scores across client productions",
-      "Translating brand identities into memorable, high-conversion digital platforms",
+      "Main focus is designing complex AI agents and RAG systems for real business logic where standard visual workflow builders break down.",
+      "Also takes on practical workflow automations, internal tools, and custom web, mobile, and SaaS builds tailored to how a team actually operates.",
+      "Handles projects from early system planning to deployment, managed hosting, and ongoing maintenance so clients are not left figuring out the tech alone.",
     ],
   },
   {
     id: "3",
-    role: "4th Place Finalist — IEEE Datathon",
+    role: "4th Place Finalist, IEEE Datathon",
     company: "IEEE National Competition · Machine Learning Track",
     period: "2026",
     location: "Dhaka, Bangladesh",
     status: "Achievement",
-    accent: "#10b981",
+    accent: "#925E18",
     description:
-      "Placed 4th nationwide under IEEE, competing on end-to-end machine learning modeling pipelines and data analysis under strict competition constraints.",
+      "Placed 4th nationally under IEEE, building machine learning pipelines and data analysis under strict competition constraints.",
     highlights: [
-      "Built complete feature engineering and predictive modeling pipelines in Python and Scikit-learn",
-      "Secured 4th place national finalist standing against competitive engineering teams nationwide",
-      "Conducted deep exploratory data analysis and model validation on complex competitive datasets",
+      "Built feature engineering and predictive modeling pipelines in Python and Scikit learn",
+      "Finished 4th nationally against engineering teams across Bangladesh",
+      "Ran exploratory data analysis and model validation on competitive datasets",
     ],
-    kaggleUrl: "https://www.kaggle.com",
-    certificateUrl: "https://www.linkedin.com/in/ashraf-uddin-ahmed-anas/",
+    kaggleUrl: "https://www.kaggle.com/competitions/react-2026-datathon/leaderboard",
+    certificateUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7504212660033589248/",
   },
 ];
 

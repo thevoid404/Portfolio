@@ -8,7 +8,7 @@ type HeroSocialLinksProps = {
 export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
   return (
     <div
-      className={cn("flex flex-wrap items-center gap-3", className)}
+      className={cn("flex flex-wrap items-center gap-2.5", className)}
       role="group"
       aria-label="Social and contact links"
     >
@@ -17,10 +17,10 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
         href={siteConfig.social.github}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
+        className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+          className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -39,10 +39,10 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
         href={siteConfig.social.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
+        className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+          className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -55,10 +55,10 @@ export function HeroSocialLinks({ className }: HeroSocialLinksProps) {
       {/* Email */}
       <a
         href={`mailto:${siteConfig.emails.primary}`}
-        className="group inline-flex items-center gap-2 rounded-full border border-[#DCE7E1] bg-white px-4 py-2.5 text-sm font-medium text-[#091510] transition-colors duration-200 hover:border-[#059669]/50 hover:text-[#065F46] dark:border-[#1A2B23] dark:bg-[#0C1310] dark:text-[#ECF5F0] dark:hover:border-[#10B981]/45 dark:hover:text-[#34D399]"
+        className="group inline-flex items-center gap-2 rounded-xl border border-[#DCE7E1] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#1D352B] transition-colors duration-200 hover:border-[#065F46]/45 hover:bg-[#F2F7F4]"
       >
         <svg
-          className="h-[15px] w-[15px] shrink-0 text-[#4A5D54] transition-colors group-hover:text-[#065F46] dark:text-[#8CA398] dark:group-hover:text-[#34D399]"
+          className="h-[15px] w-[15px] shrink-0 text-[#5D7369] transition-colors group-hover:text-[#065F46]"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

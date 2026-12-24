@@ -54,42 +54,42 @@ export function Academics() {
         />
 
         <div className="plane-perspective">
-          <article className="plane-card rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-200 hover:border-[#059669]/50 sm:p-8 lg:p-10 dark:border-[#243B31] dark:bg-[#0F1814] dark:bg-gradient-to-b dark:from-[#131F1A] dark:to-[#0C1411] dark:shadow-[inset_0_1px_0_0_rgba(167,243,208,0.13),0_18px_42px_-16px_rgba(0,0,0,0.85)] dark:hover:border-[#34D399]/45">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#065F46] dark:text-[#34D399]">
+          <article className="plane-card rounded-2xl border border-[#DCE7E1] bg-white p-6 transition-colors duration-200 hover:border-[#065F46]/45 sm:p-8 lg:p-10">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
               {academics.program}
             </p>
             <h3
               id="academics-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[#091510] sm:text-3xl dark:text-[#ECF5F0]"
+              className="mt-2 text-2xl font-semibold tracking-tight text-[#091510] sm:text-3xl"
             >
               {academics.university}{" "}
-              <span className="font-normal text-[#4A5D54] dark:text-[#8CA398]">
+              <span className="font-normal text-[#4A5D54]">
                 · {academics.faculty}
               </span>
             </h3>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#DCE7E1] pt-6 sm:grid-cols-3 dark:border-[#1E3229]">
+            <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#DCE7E1] pt-6 sm:grid-cols-3">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#5D7369]">
                   Status
                 </p>
-                <p className="mt-1 text-base font-semibold text-[#091510] dark:text-[#ECF5F0]">
+                <p className="mt-1 text-base font-semibold text-[#091510]">
                   {academics.status}
                 </p>
               </div>
-              <div className="sm:border-l sm:border-[#DCE7E1] sm:pl-6 dark:sm:border-[#1E3229]">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+              <div className="sm:border-l sm:border-[#DCE7E1] sm:pl-6">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#5D7369]">
                   CGPA
                 </p>
-                <p className="mt-1 text-base font-semibold text-[#065F46] dark:text-[#34D399]">
+                <p className="mt-1 text-base font-semibold text-[#065F46]">
                   {academics.cgpa}
                 </p>
               </div>
-              <div className="sm:border-l sm:border-[#DCE7E1] sm:pl-6 dark:sm:border-[#1E3229]">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#4A5D54] dark:text-[#8CA398]">
+              <div className="sm:border-l sm:border-[#DCE7E1] sm:pl-6">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#5D7369]">
                   Campus
                 </p>
-                <p className="mt-1 text-base font-semibold text-[#091510] dark:text-[#ECF5F0]">
+                <p className="mt-1 text-base font-semibold text-[#091510]">
                   {academics.location}
                 </p>
               </div>
